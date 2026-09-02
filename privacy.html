@@ -1,13 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17822371244"></script>
+<!-- Google Consent Mode v2: every signal starts denied. The Google tag itself
+     only loads once the visitor accepts cookies (see the cookie banner). -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
   gtag('js', new Date());
   gtag('config', 'AW-17822371244');
+  window.rdLoadGoogleTag = function () {
+    if (window.rdGoogleTagLoaded) return;
+    window.rdGoogleTagLoaded = true;
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted',
+      'analytics_storage': 'granted'
+    });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17822371244';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('rd_cookie_consent') === 'accepted') window.rdLoadGoogleTag();
+  } catch (e) {}
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -127,6 +150,31 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 560px) { .policy-wrap h1 { font-size: 2rem; } .policy h2 { font-size: 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } html { scroll-behavior: auto; } }
+
+/* ---- Cookie consent banner ---- */
+.cookie-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 150;
+  max-width: 760px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 14px 18px; background: #0a0a0a; border: 1px solid var(--line-2); border-radius: 12px;
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,0.85);
+  font-family: var(--font-sans);
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { margin: 0; font-size: 0.92rem; font-weight: 300; line-height: 1.5; color: var(--text-dim); }
+.cookie-banner p a { color: var(--amber); border-bottom: 1px dashed rgba(240,192,0,0.35); transition: border-color 0.2s var(--ease); }
+.cookie-banner p a:hover { border-bottom-color: var(--amber); }
+.cookie-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.cookie-btn {
+  font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.01em;
+  padding: 9px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.cookie-btn.accept { background: var(--amber); color: #000; }
+.cookie-btn.accept:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--amber-glow); }
+.cookie-btn.decline { background: transparent; color: var(--text); border-color: var(--line-2); }
+.cookie-btn.decline:hover { border-color: var(--amber); color: var(--amber); }
+@media (max-width: 560px) { .cookie-banner { flex-direction: column; align-items: stretch; } .cookie-actions { justify-content: flex-end; } }
 </style>
 </head>
 <body>
@@ -173,7 +221,7 @@ a { color: inherit; text-decoration: none; }
       <p>You have the right to object at any time. Email <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a> and we will remove your data promptly.</p>
 
       <h2>Cookies</h2>
-      <p>We use Google Ads conversion tracking to measure the effectiveness of our advertising. This may place cookies on your device. No personal data is shared beyond what is necessary for ad measurement. You can opt out of Google tracking at <a href="https://ads.google.com/settings" target="_blank" rel="noopener">ads.google.com/settings</a>.</p>
+      <p>We use Google Ads conversion tracking to measure how people find the site, and nothing else. On your first visit a banner asks whether you accept cookies for this. Tracking stays off until you click Accept, and if you decline no tracking cookies are set. Your choice is saved in your browser so we do not ask again. To change it, clear this site's data in your browser and the banner will reappear. No personal data is shared beyond what is necessary for ad measurement. You can also opt out of Google tracking at <a href="https://ads.google.com/settings" target="_blank" rel="noopener">ads.google.com/settings</a>.</p>
 
       <h2>Your rights</h2>
       <p>Under UK GDPR, you have the right to: request a copy of any data we hold about you, ask us to delete your data, and withdraw consent at any time. To exercise any of these rights, email <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>.</p>
@@ -191,6 +239,33 @@ a { color: inherit; text-decoration: none; }
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.27V1.72C24 .77 23.21 0 22.22 0z"/></svg>
   </a>
 </footer>
+
+<!-- Cookie consent banner: shown until the visitor accepts or declines -->
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+  <p>We use cookies to measure how people find the site. Nothing else. <a href="privacy.html">Privacy policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn decline" id="cookieDecline">Decline</button>
+    <button type="button" class="cookie-btn accept" id="cookieAccept">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'rd_cookie_consent';
+  var banner = document.getElementById('cookieBanner');
+  if (!banner) return;
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (choice === 'accepted' || choice === 'declined') return;
+  banner.hidden = false;
+  function decide(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    banner.hidden = true;
+    if (value === 'accepted' && window.rdLoadGoogleTag) window.rdLoadGoogleTag();
+  }
+  document.getElementById('cookieAccept').addEventListener('click', function () { decide('accepted'); });
+  document.getElementById('cookieDecline').addEventListener('click', function () { decide('declined'); });
+})();
+</script>
 
 </body>
 </html>
