@@ -793,6 +793,25 @@ table.xl thead th:first-child, table.xl tbody th { width: 34px; }
 .price-fine a { color: var(--amber); }
 @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
 
+/* Founding customer pilot (featured) + standard pricing row */
+.tier.pilot { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.pilot-main { display: flex; flex-direction: column; align-items: flex-start; }
+.tier.pilot h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-top: 14px; }
+.tier.pilot .tier-desc { margin-top: 14px; margin-bottom: 24px; min-height: 0; font-size: 1rem; }
+.tier.pilot .btn { width: auto; margin-top: 0; }
+.tier.pilot .tier-feats { margin-bottom: 0; }
+.pilot-fine { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-mute); text-align: center; margin: 16px 0 48px; }
+.price-sub-head {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mute);
+  display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+}
+.price-sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+.price-grid.standard { grid-template-columns: repeat(2, 1fr); }
+.price-grid.standard .tier { background: var(--ink); }
+.price-grid.standard .tier-price .big { font-size: clamp(1.9rem, 3.2vw, 2.4rem); }
+@media (max-width: 900px) { .price-grid.standard { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .tier.pilot { grid-template-columns: 1fr; } .tier.pilot .btn { width: 100%; justify-content: center; } }
+
 /* ==================================================================
    07 · TRUST BAR
 ================================================================== */
@@ -1391,39 +1410,48 @@ details.faq[open] .faq-answer { animation: faqOpen .4s var(--ease); }
     <div class="section-head reveal">
       <span class="eyebrow">06 / Pricing</span>
       <h2>Clear prices. No open-ended bills.</h2>
-      <p>Start small with an audit, or go straight to a build. Every option is fixed price and quoted before we start.</p>
+      <p>Founding customers get their first tool built at no upfront cost. Every option is fixed price and quoted before we start.</p>
     </div>
 
-    <div class="price-grid reveal">
-      <!-- Tier 1 -->
-      <div class="tier">
-        <div class="tier-name">Discovery Audit</div>
-        <div class="tier-price"><span class="big">&pound;395</span><span class="unit">one process</span></div>
-        <p class="tier-desc">A day, sometimes two, spent inside one of your processes.</p>
+    <!-- Founding customer pilot (featured) -->
+    <div class="reveal">
+      <div class="tier featured pilot">
+        <div class="tier-flag">Launch offer</div>
+        <div class="pilot-main">
+          <div class="tier-name">Founding customer pilot</div>
+          <h3>Your first tool, built at no upfront cost</h3>
+          <p class="tier-desc">We pick one process together and agree the scope in writing. We build it, you try it. If it earns its place, keep it from &pound;99 a month for hosting, backups, maintenance and support, price fixed before we start and held for 12 months. If it does not, we part with nothing owed. In return we write it up as a case study, with your sign-off on every word.</p>
+          <a href="#contact" class="btn btn-primary">Book a 20-minute call</a>
+        </div>
         <ul class="tier-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Written findings you keep</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>A fixed-price build recommendation</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Fully credited against any build</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>No build fee</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>One process, scoped in writing</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>14-day trial of the finished tool</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>From &pound;99 a month, only if you keep it</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>No minimum term, 30 days&rsquo; notice</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Your data stays yours and exports free</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Book a Discovery Audit</a>
       </div>
+      <p class="pilot-fine">Pilot places are offered in order of reply. Standard pricing below applies to further builds and to work outside the pilot.</p>
+    </div>
 
-      <!-- Tier 2 (featured) -->
-      <div class="tier featured">
-        <div class="tier-flag">Most chosen</div>
+    <div class="price-sub-head reveal">Standard pricing</div>
+    <div class="price-grid standard reveal">
+      <!-- Build + Managed Hosting -->
+      <div class="tier">
         <div class="tier-name">Build + Managed Hosting</div>
-        <div class="tier-price"><span class="pre">from</span><span class="big">&pound;2,500</span><span class="unit">+ &pound;199/mo</span></div>
-        <p class="tier-desc">12-month minimum. We host it, maintain it, and keep improving it.</p>
+        <div class="tier-price"><span class="pre">from</span><span class="big">&pound;2,500</span><span class="unit">build, then &pound;199 a month</span></div>
+        <p class="tier-desc">We host it, maintain it, and keep improving it.</p>
         <ul class="tier-feats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Lower build cost, because we host it</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Updates, fixes and monitoring included</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Backed up, and improved as you grow</li>
         </ul>
         <div class="tier-note">Why cheaper upfront? <b>We earn it back through hosting, so you do not pay for the whole build on day one.</b></div>
-        <a href="#contact" class="btn btn-primary">Book a discovery call</a>
+        <a href="#contact" class="btn btn-ghost">Book a discovery call</a>
       </div>
 
-      <!-- Tier 3 -->
+      <!-- One-Off Build -->
       <div class="tier">
         <div class="tier-name">One-Off Build</div>
         <div class="tier-price"><span class="pre">from</span><span class="big">&pound;3,500</span></div>
@@ -1477,23 +1505,27 @@ details.faq[open] .faq-answer { animation: faqOpen .4s var(--ease); }
 
       <div class="faq-list reveal" data-d="1">
         <details class="faq">
-          <summary><span class="q-idx">01</span>How long does it take?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="q-idx">01</span>What is the founding customer pilot?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-answer">We scope one process in writing, build the tool at no upfront cost, and you try the finished version for 14 days. If it earns its place you keep it from &pound;99 a month for hosting, backups, maintenance and support, and if not you part with nothing owed.</div>
+        </details>
+        <details class="faq">
+          <summary><span class="q-idx">02</span>How long does it take?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="faq-answer">Most builds land between four and twelve weeks, depending on scope. You get a realistic range at the discovery call, not an optimistic guess.</div>
         </details>
         <details class="faq">
-          <summary><span class="q-idx">02</span>Do I own the software?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="q-idx">03</span>Do I own the software?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="faq-answer">Yes. On a one-off build you own the source code outright. On managed hosting you own your data and can take the software with you.</div>
         </details>
         <details class="faq">
-          <summary><span class="q-idx">03</span>What if the scope changes mid-build?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="q-idx">04</span>What if the scope changes mid-build?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="faq-answer">We expect it. Small changes are part of the process. Anything larger gets its own quick fixed price, so you always know what you are paying.</div>
         </details>
         <details class="faq">
-          <summary><span class="q-idx">04</span>Why not just hire a freelancer?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="q-idx">05</span>Why not just hire a freelancer?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="faq-answer">A freelancer disappears when the project ends. We build it, and can host it and stay on to fix and improve it if you want us to, so it keeps working long after launch.</div>
         </details>
         <details class="faq">
-          <summary><span class="q-idx">05</span>What happens if you disappear?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary><span class="q-idx">06</span>What happens if you disappear?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="faq-answer">You keep everything. Your code and data are yours, documented and exportable. On a one-off build you can host it anywhere, with anyone.</div>
         </details>
       </div>
@@ -1556,7 +1588,7 @@ details.faq[open] .faq-answer { animation: faqOpen .4s var(--ease); }
         <div class="field">
           <label for="project">Project type</label>
           <select id="project" name="project" required>
-            <option>Discovery Audit</option>
+            <option>Founding customer pilot</option>
             <option>Pricing engine</option>
             <option>Operations dashboard</option>
             <option>Internal CRM or quoting tool</option>
