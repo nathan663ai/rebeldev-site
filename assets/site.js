@@ -267,6 +267,17 @@ function setupContact() {
 }
 
 setupConsent();
+
+// Keep the first visit notice in the layout, out of the way of the form.
+// When opened from the footer, show the controls in the current viewport.
+const notice = document.getElementById('cookieBanner');
+if (!notice.hidden) {
+  document.querySelector('.navigation').after(notice);
+  document.getElementById('cookieSettings').addEventListener('click', () => {
+    notice.classList.add('reopened');
+  }, { once: true });
+}
+
 if (document.querySelector('#projectLogin')) setupPortal();
 if (document.querySelector('#contactForm')) {
   setupMenu();

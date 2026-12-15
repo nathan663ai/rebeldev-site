@@ -36,7 +36,8 @@ button, input, select, textarea { color: inherit; font: inherit }
 button { background: none }
 img { display: block; max-width: 100%; height: auto }
 em { color: var(--yellow); font-style: normal }
-:focus-visible { outline: 3px solid #4789ed; outline-offset: 3px; box-shadow: 0 0 0 3px #0b0c0f }
+:focus-visible { outline: 3px solid #589dfc; outline-offset: 3px; box-shadow: 0 0 0 3px #0b0c0f }
+:is(.solutions, .pricing, .faq, .example-guide) :focus-visible { outline-color: #1646a8; box-shadow: 0 0 0 3px white }
 ::selection { background: #ffd554; color: #101114 }
 .icon { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
@@ -61,7 +62,7 @@ p { color: var(--muted); text-wrap: pretty }
 .icon-button { width: 2.75rem; min-height: 2.75rem; padding: 0 }
 .button.small { min-height: 2.85rem; padding: .74rem 1.36rem; font-size: .96rem }
 .button.primary { color: #101012; background: var(--yellow) }
-.button.ghost { color: var(--text); border-color: #4b4d52; background: #ffffff03 }
+.button.ghost { color: var(--text); border-color: #72757e; background: #ffffff03 }
 .button.ink { color: white; background: var(--black) }
 .button:disabled { cursor: wait }
 @media (hover:hover) {
@@ -599,7 +600,7 @@ dialog p { margin: .8rem 0 1.35rem }
 .footer { border-top: 1px solid var(--line); font-size: .98rem }
 .foot-top, .foot-low { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; padding-block: 2rem }
 .foot-top .logo, .foot-low span { margin-right: auto }
-.foot-low { border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted) }
+.foot-low { padding-right: max(0rem, 5.4rem - (100vw - 100%) / 2); border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted) }
 .cookie {
   position: fixed; z-index: 12; left: 1.3rem; bottom: 1.3rem; width: min(23rem,90%); color: white; background: #1e1f23;
   border: 1px solid #404146; border-radius: 1rem; box-shadow: 0 10px 30px #0005; padding: 1rem 1.2rem;
@@ -608,6 +609,18 @@ dialog p { margin: .8rem 0 1.35rem }
 .cookie > div { display: flex; gap: .8rem }
 .cookie .button { padding: .55rem; flex: 1; min-height: 2.75rem; font-size: .92rem }
 .cookie .button.ghost { border-color: #96989c }
+.navigation + .cookie:not(.reopened) {
+  position: static; width: auto; display: flex; align-items: center; justify-content: center;
+  gap: .75rem 1.5rem; padding: .55rem 5%; border: 0; border-radius: 0;
+  border-bottom: 1px solid #38393e; box-shadow: none; background: #18191e;
+}
+.navigation + .cookie:not(.reopened) p { margin: 0; font-size: .9rem }
+.navigation + .cookie:not(.reopened) .button { min-width: 6.2rem }
+@media (max-width: 46rem) {
+  .navigation + .cookie:not(.reopened) { gap: .55rem; flex-wrap: wrap; padding-block: .65rem }
+  .navigation + .cookie:not(.reopened) p { text-align: center; text-wrap: balance; font-size: .86rem }
+  .navigation + .cookie:not(.reopened) .button { min-width: 7rem }
+}
 .policy-wrap { max-width: 47rem; margin-block: 4.5rem 6rem; overflow-wrap: anywhere }
 .policy-meta { margin-top: 1rem }
 .policy { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line) }
@@ -679,7 +692,7 @@ dialog p { margin: .8rem 0 1.35rem }
   .eyebrow { font-size: .765rem }
   .logo { font-size: 1.14rem }
   .logo img { width: 2.25rem }
-  .nav-row .small { min-height: 2.48rem; padding: .6rem 1rem; gap: .45rem; font-size: .89rem }
+  .nav-row .small { min-height: 2.75rem; padding: .6rem 1rem; gap: .45rem; font-size: .89rem }
   .nav-row .small .icon { width: 1.05rem; height: 1.05rem }
 }
 @media (max-width: 24rem) {
@@ -740,7 +753,7 @@ dialog p { margin: .8rem 0 1.35rem }
   .job-flow .icon { width: 1.07em }
   .case .split p:not(.fine) { margin-block: 1rem 1.35rem }
   .plan { padding: 1.35rem }
-  .plan h3 { font-size: 1.36rem; gap: .5rem }
+  .plan h3 { font-size: 1.36rem }
   .plan li { font-size: .95rem }
 }
 @media (max-width: 46rem) {
@@ -829,8 +842,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .next-steps li::before { width: 1.76rem; font-size: .9rem }
   .next-steps strong { display: inline; font-size: 1em }
   .contact-copy { margin-bottom: 1.2rem }
-  .contact-copy { background-color: var(--black); isolation: isolate }
-  .contact { background-color: var(--black); overflow: clip }
   #contactForm { padding: 1.35rem; border-radius: 1.15rem; gap: 1rem }
   #contactForm .fields { grid-template-columns: 1fr }
   .portal { min-height: 0; padding-block: 3rem }
@@ -838,6 +849,7 @@ dialog p { margin: .8rem 0 1.35rem }
   .foot-top, .foot-low { gap: .85rem 1.5rem; padding-block: 1.65rem }
   .foot-top .logo, .foot-top a[href^="mailto"], .foot-low span { flex-basis: 100% }
   .foot-top .logo { margin-bottom: .55rem }
+  .foot-low { padding-right: 0; padding-bottom: calc(5rem + env(safe-area-inset-bottom)) }
   .cookie {
     left: .65rem; bottom: calc(.65rem + env(safe-area-inset-bottom));
     width: min(24rem, 100% - 5.75rem); padding: .8rem; border-radius: .85rem;
@@ -879,7 +891,7 @@ dialog p { margin: .8rem 0 1.35rem }
 .service-hero h1 em { display: block }
 .service-hero p { max-width: 29em; margin-top: 1.55rem; line-height: 1.56; font-size: clamp(1.08rem,1.45vw,1.28rem); color: #c9cbd1; letter-spacing: -.012em }
 .service-hero .actions { align-items: center; flex-wrap: wrap; gap: 1.35rem }
-.example-link { display: inline-flex; gap: .38rem; min-height: 2.75rem; align-items: center; font-weight: 640; font-size: 1rem; letter-spacing: -.015em }
+.example-link { text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #8c8f98; display: inline-flex; gap: .38rem; min-height: 2.75rem; align-items: center; font-weight: 640; font-size: 1rem; letter-spacing: -.015em }
 .example-link .icon { color: var(--yellow); width: 1.08em }
 .example-link:hover { color: var(--yellow) }
 .service-hero .actions .button { padding-inline: 1.4rem; min-height: 3.25rem }
@@ -928,7 +940,7 @@ dialog p { margin: .8rem 0 1.35rem }
   .service-hero p { font-size: 1.065rem; margin-top: 1rem }
   .service-hero h1 { font-size: clamp(2.375rem, 10.3vw, 3.7rem) }
   .service-hero .actions { justify-content: start; gap: .62rem; margin-top: 1.4rem }
-  .service-hero .actions .button { flex: auto; font-size: .94rem }
+  .service-hero .actions .button { font-size: .94rem }
   .service-picture .scene { border-radius: 1.25rem }
   .guide-steps h4 { font-size: 1.15rem }
   .guide-steps p { font-size: 1rem }
