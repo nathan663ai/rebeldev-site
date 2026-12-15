@@ -687,3 +687,76 @@ dialog p { margin: .8rem 0 1.35rem }
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+/* Standalone service pages */
+.service-links {
+  display: flex; flex-wrap: wrap; gap: 1.15rem 2.1rem; align-items: center; padding: 1.45rem 0;
+  color: #d7d8dc; font-size: .98rem; font-weight: 550; border-top: 1px solid var(--line);
+}
+.service-hero {
+  background: radial-gradient(ellipse 52% 92% at 78% 54%, #2a2b32 0, transparent 77%);
+  padding-block: clamp(4.2rem,6.7vw,6.5rem);
+}
+.service-hero .wrap { display: grid; grid-template-columns: 1.13fr 1fr; gap: clamp(2.2rem,5vw,4.6rem); align-items: center }
+.crumb { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.4rem; font-weight: 590; font-size: .97rem }
+.crumb a { color: #d6d8df }
+.crumb a:hover { text-decoration: underline }
+.crumb span:first-of-type { color: #858692 }
+.crumb span:last-of-type { color: var(--yellow) }
+.service-hero h1 { font-size: clamp(2.7rem,5vw,4.8rem); line-height: 1.04; letter-spacing: -.062em }
+.service-hero h1 em { display: block }
+.service-hero p { max-width: 29em; margin-top: 1.55rem; line-height: 1.56; font-size: clamp(1.08rem,1.45vw,1.28rem); color: #c9cbd1; letter-spacing: -.012em }
+.service-hero .actions { flex-wrap: wrap; gap: .9rem }
+.service-hero .actions .button { padding-inline: 1.4rem; min-height: 3.25rem }
+.service-picture { container-type: inline-size; min-width: 0; position: relative; color: #121317 }
+.service-picture .scene { box-shadow: 0 1.25rem 4rem #0003; border-radius: 1.65rem }
+.example-guide { background: var(--paper); color: #121317; --muted: #4e5058 }
+.example-guide .wrap { display: grid; grid-template-columns: 1fr 1.16fr; align-items: start; gap: clamp(3rem,7.4vw,7.4rem) }
+.guide-intro .eyebrow { color: #42444c }
+.guide-intro .eyebrow::before { background: #ebb200; height: 3px }
+.guide-intro h2, .example-guide + .faq h2 { font-size: clamp(2.3rem,3.7vw,3.5rem) }
+.guide-intro p { font-size: clamp(1.08rem,1.3vw,1.22rem); margin-block: 1.25rem 1.55rem; letter-spacing: -.012em }
+.guide-intro a { font-weight: 700; text-underline-offset: .24em; text-decoration: underline; text-decoration-color: #eeb600; text-decoration-thickness: 2px }
+.guide-intro a:hover { text-decoration-color: currentColor }
+.guide-steps li { display: flex; gap: 1.25rem; align-items: start }
+.guide-steps li + li { padding-top: 1.45rem; border-top: 1px solid #d6d7db; margin-top: 1.45rem }
+.guide-steps li > span { background: var(--yellow); display: grid; place-items: center; flex: 0 0 2.15rem; aspect-ratio: 1; border-radius: 50% }
+.guide-steps .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2.6 }
+.guide-steps h3 { font-size: 1.33rem; margin-top: .14rem }
+.guide-steps p { font-size: 1.045rem; line-height: 1.6; margin-top: .4rem }
+@media (max-width: 70rem) {
+  .service-hero .actions { gap: .7rem }
+  .service-hero .actions .button { padding-inline: 1rem; font-size: .94rem }
+  .example-guide .wrap { gap: 2.8rem }
+}
+@media (max-width: 60rem) {
+  .service-hero .wrap { gap: 1.8rem }
+  .service-hero .actions { gap: .65rem }
+  .service-hero .actions .button { font-size: .93rem; min-height: 3rem; padding: .82rem }
+  .service-hero .actions .button .icon { display: none }
+  .example-guide .wrap { gap: 2rem; grid-template-columns: .93fr 1.15fr }
+  .guide-steps li { gap: .8rem }
+  .service-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+}
+@media (max-width: 50rem) {
+  .service-hero .wrap, .example-guide .wrap { display: grid; grid-template-columns: minmax(0,1fr); max-width: 35rem; gap: 2.5rem }
+  .service-hero { padding-block: 2.6rem 3.3rem }
+  .service-hero p { font-size: 1.065rem; margin-top: 1rem }
+  .service-hero h1 { font-size: clamp(2.375rem, 10.3vw, 3.7rem) }
+  .service-hero .actions { justify-content: start; gap: .62rem; margin-top: 1.4rem }
+  .service-hero .actions .button { flex: auto; font-size: .94rem }
+  .service-picture .scene { border-radius: 1.25rem }
+  .guide-steps h3 { font-size: 1.25rem }
+  .guide-steps p { font-size: 1rem }
+  .guide-steps li > span { flex-basis: 1.85rem }
+  .crumb { font-size: .91rem; margin-bottom: 1rem }
+  .example-guide { padding-block: 3.5rem }
+  .guide-intro h2, .example-guide + .faq h2 { font-size: clamp(2rem,8vw,2.9rem) }
+  .guide-intro p { margin-block: 1rem }
+  .guide-steps { padding-top: 1.6rem; border-top: 1px solid #d6d7db }
+}
+@media (max-width: 36rem) { .service-links { grid-template-columns: 1fr; gap: .9rem } }
+@media (max-width: 25rem) {
+  .service-hero .actions { display: grid; grid-template-columns: 1fr }
+  .service-hero .actions .button .icon { display: block }
+  .service-hero h1 { font-size: 9.75vw }
+}

@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Customer Portal | Rebel Dev</title>
+<meta name="description" content="Access your Rebel Dev project or explore a sample handover." />
+<link rel="canonical" href="https://rebeldev.co.uk/portal.html" />
+<meta name="theme-color" content="#0b0c0f" />
+<meta property="og:site_name" content="Rebel Dev" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content="Customer Portal | Rebel Dev" />
+<meta property="og:description" content="Access your Rebel Dev project or explore a sample handover." />
+<meta property="og:url" content="https://rebeldev.co.uk/portal.html" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://rebeldev.co.uk/assets/rebel-dev.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="800" />
+<meta property="og:image:alt" content="The Rebel Dev robot waving from behind a laptop" />
+<meta name="twitter:card" content="summary_large_image" />
 <!-- Google Consent Mode v2: every signal starts denied. The Google tag itself
      only loads once the visitor accepts cookies (see the cookie banner). -->
 <script>
@@ -33,38 +50,33 @@
     if (localStorage.getItem('rd_cookie_consent') === 'accepted') window.rdLoadGoogleTag();
   } catch (e) {}
 </script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Customer Portal | Rebel Dev</title>
-<meta name="description" content="Access your Rebel Dev project or explore a sample handover." />
-<meta name="theme-color" content="#0b0c0f" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css" />
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=6" />
+<script src="assets/site.js?v=6" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="navigation">
   <div class="wrap nav-row">
-    <a href="index.html" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
-    <a class="button ghost small" href="index.html">Back to site</a>
+    <a href="/" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+    <a class="button ghost small" href="/">Back to site</a>
   </div>
 </header>
 <main id="main">
   <section class="wrap portal" aria-label="Customer portal">
     <div class="portal-access" id="access">
-      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock-keyhole"></use></svg> Customer portal</span>
+      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#lock-keyhole"></use></svg> Customer portal</span>
       <h1>Welcome back.</h1>
       <p>Enter the project code from your invitation to open your workspace.</p>
       <form id="projectLogin">
         <label for="projectCode">Project code</label>
         <input id="projectCode" type="text" autocomplete="off" autocapitalize="characters" maxlength="48" spellcheck="false" placeholder="Your project code" aria-describedby="portalError" required>
         <p id="portalError" role="alert" hidden>We couldn’t find that project. Check your invitation or <a class="text-link" href="mailto:contact@rebeldev.co.uk?subject=Project%20access">contact support</a>.</p>
-        <button type="submit" class="button primary">Sign in <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
+        <button type="submit" class="button primary">Sign in <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#arrow-right"></use></svg></button>
       </form>
       <div class="portal-links">
         <a class="text-link" href="mailto:contact@rebeldev.co.uk?subject=Project%20access">Help signing in</a>
@@ -73,17 +85,17 @@
       <noscript><p>Enable JavaScript to open the sample project, or email us for help.</p></noscript>
     </div>
     <div id="sampleProject" class="portal-access" hidden>
-      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#folder-open"></use></svg> Sample project</span>
+      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#folder-open"></use></svg> Sample project</span>
       <h1 tabindex="-1">Weekly order report</h1>
       <p>Track sales, paid orders and outstanding balances in one Excel workbook.</p>
       <div class="handover">
-        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg> Ready to try</h2>
+        <h2><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#circle-check"></use></svg> Ready to try</h2>
         <p>Download the workbook, change an amount on the Orders tab and see the totals update on the Report tab.</p>
-        <a class="button primary" href="assets/weekly-orders.xlsx" download><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg> Download Excel file</a>
+        <a class="button primary" href="assets/weekly-orders.xlsx" download><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#download"></use></svg> Download Excel file</a>
       </div>
       <div class="portal-links">
         <button type="button" class="text-link" id="leaveSample">Back to sign in</button>
-        <a class="text-link" href="index.html#contact">Discuss a project</a>
+        <a class="text-link" href="/#contact">Discuss a project</a>
       </div>
     </div>
     <img src="assets/contact.webp" alt="" width="1536" height="1024" />
@@ -94,12 +106,18 @@
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
-      <a href="index.html#top" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+      <a href="/" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
       <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>
-      <a href="index.html#faq">FAQs</a>
+      <a href="/#faq">FAQs</a>
       <a href="portal.html">Customer portal</a>
       <a href="https://www.linkedin.com/company/rebeldev-uk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
+    <nav class="service-links" aria-label="Services">
+      <a href="excel-automation.html">Excel help &amp; automation</a>
+      <a href="business-process-automation.html">Business process automation</a>
+      <a href="bespoke-software.html">Bespoke software</a>
+      <a href="ai-app-support.html">Help with AI-built apps</a>
+    </nav>
     <div class="foot-low">
       <span>© 2026 Rebel Dev is a trading name of Rebel AI Ltd (SC839626).</span>
       <a href="privacy.html">Privacy policy</a>

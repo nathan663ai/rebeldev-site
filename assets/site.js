@@ -1,4 +1,4 @@
-// All three pages share the same consent choice. Previews never load Google Ads.
+// All pages share the same consent choice. Previews never load Google Ads.
 function setupConsent() {
   if (!window.rdProduction) return;
   const key = 'rd_cookie_consent';
@@ -206,10 +206,13 @@ function setupContact() {
       if (link.dataset.interest) {
         project.value = link.dataset.interest;
         // Show the chosen topic for review before submitting. Keep timings local.
-        const topic = task.value === 'other'
-          ? document.getElementById('task-description').value.trim()
-          : task.selectedOptions[0].textContent;
-        useExample(link.id === 'discuss-task' ? topic : '');
+        if (task && link.id === 'discuss-task') {
+          useExample(task.value === 'other'
+            ? document.getElementById('task-description').value.trim()
+            : task.selectedOptions[0].textContent);
+        } else {
+          useExample();
+        }
       }
       update();
     });
@@ -236,7 +239,7 @@ function setupContact() {
       update();
     }
     form.reset();
-    document.getElementById('task-description').value = '';
+    if (task) document.getElementById('task-description').value = '';
     useExample();
     update();
     if (success.showModal) success.showModal();
@@ -249,7 +252,7 @@ setupConsent();
 if (document.querySelector('#projectLogin')) setupPortal();
 if (document.querySelector('#contactForm')) {
   setupMenu();
-  setupTimeEstimate();
+  if (document.getElementById('task-name')) setupTimeEstimate();
   setupContact();
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => {
