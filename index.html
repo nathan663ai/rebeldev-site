@@ -362,14 +362,34 @@
     </div>
   </section>
 
-  <div class="assurances">
-    <ul class="wrap">
-      <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#map-pin"></use></svg> UK based</li>
-      <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#circle-pound-sterling"></use></svg> Fixed quotes</li>
-      <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#shield-check"></use></svg> You own your data</li>
-      <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#headset"></use></svg> Ongoing support</li>
-    </ul>
-  </div>
+  <section class="section build-steps" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 id="process-title">You try it before it goes live.</h2>
+      <ol>
+        <li>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#message-circle-more"></use></svg></span>
+          <h3>Free task review</h3>
+          <p>Tell Nathan where you lose time. He’ll reply by email within one working day.</p>
+        </li>
+        <li>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#file-text"></use></svg></span>
+          <h3>Written plan</h3>
+          <p>You get a plan, fixed price and timeline to consider before work starts.</p>
+        </li>
+        <li>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#code-xml"></use></svg></span>
+          <h3>Build and test</h3>
+          <p>We build it. Your team tries it on a familiar job and tells us what needs adjusting.</p>
+        </li>
+        <li>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#headset"></use></svg></span>
+          <h3>Launch and support</h3>
+          <p>We hand it over or run it for you. You own your data either way.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
@@ -378,24 +398,30 @@
           <span class="eyebrow">Pricing</span>
           <h2 id="pricing-title">Two ways to pay.</h2>
         </div>
-        <p>When AI saves us time on a build, we factor that into your quote. <a href="#ai-project">Already started building with AI?</a></p>
+        <p>Start with a free task review. You can decide how to pay once you know what’s involved.</p>
       </div>
       <div class="plans">
         <article class="plan pilot">
-          <h3>Pay monthly <span class="fee">£0 build fee</span></h3>
+          <h3>Pay monthly</h3>
           <div class="price">From <strong>£49</strong> a month</div>
-          <p>Start with one small project, like a dashboard, a five-page website, a chatbot or an automated report.</p>
+          <p id="pilot-terms">For one small project you’d like us to run, such as a weekly report or a dashboard fed by one spreadsheet.</p>
           <ul>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> Try it free for 14 days once it’s built</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> Hosting, maintenance and support included</li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> <span><strong>£0 build fee</strong> on your first monthly project in exchange for a short case study you approve before publication.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> <span>Try the finished build free for <strong>14 days</strong>. You only pay if you keep it.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> Hosting, backups, maintenance and support included.</li>
             <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg> No minimum term. Cancel with 30 days’ notice.</li>
           </ul>
-          <div class="offer-note">Your first build is free in exchange for <a class="terms" href="#free-build">a case study you approve</a>.</div>
-          <a href="#contact" class="button ink" data-interest="Monthly build">Get my free task review</a>
+          <details id="free-build">
+            <summary>What’s covered? Can I cancel? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+            <p>A five-page website or a chatbot that answers your FAQs can also fit the starting price. Connecting several systems costs more.</p>
+            <p>We agree the scope, price and any usage limits in writing first. Your price is fixed for 12 months.</p>
+            <p>You can export your data for free.</p>
+          </details>
         </article>
         <article class="plan outright">
           <h3>Pay once</h3>
-          <p>You own the finished file or code. We’ll flag any running costs in your quote.</p>
+          <div class="price">From <strong>£39</strong> for an Excel fix</div>
+          <p>For a specific job you want us to finish and hand over. You own the editable file or source code.</p>
           <table>
             <thead><tr><th scope="col">Project</th><th scope="col">From</th></tr></thead>
             <tbody>
@@ -405,68 +431,58 @@
               <tr><th scope="row">Custom software</th><td>£1,495</td></tr>
             </tbody>
           </table>
-          <a class="terms" href="#build-options">What’s included in a one-off project?</a>
-          <a href="#contact" class="button ghost" data-interest="One-off build">Get my free task review</a>
+          <details id="build-options">
+            <summary>What’s included in the price? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+            <p>An Excel fix covers a single issue. A new workbook can be a tracker, calculator or reusable report. <a href="excel-automation.html#checks">Try the sample workbook</a>.</p>
+            <p>A business website includes up to five pages and an enquiry form. A custom tool could be a quote calculator. We’ll quote a fixed price for larger builds like <a href="bespoke-software.html">portals and job trackers</a>.</p>
+            <p>One-off websites and apps include the source code and 60 days of bug fixes. Hosting, domains and third-party services cost extra. We flag these costs up front.</p>
+          </details>
         </article>
       </div>
-      <p class="price-foot">Already have software or spreadsheets you rely on? <a href="#contact" data-interest="Ongoing support">Get my free task review</a></p>
+      <div class="price-foot">
+        <div>
+          <h3>Unsure which fits your job?</h3>
+          <p>Nathan will suggest a starting point or ask a couple of questions by email.</p>
+        </div>
+        <a href="#contact" class="button ink" data-interest="Free task review">Get my free task review</a>
+      </div>
     </div>
   </section>
+
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div>
         <span class="eyebrow">FAQs</span>
-        <h2 id="faq-title">Good to know.</h2>
+        <h2 id="faq-title">Before you decide.</h2>
       </div>
       <div class="questions">
-        <details id="process">
-          <summary>Where do I start? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Tell us about one job that takes too long. Nathan will review it for free and suggest what to change. If software makes sense, you’ll get a written plan, price and timeline. You’ll try it with your team before launch. <a href="business-process-automation.html">See how order automation works</a>.</p>
+        <details>
+          <summary>Does the review cost anything? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+          <p>The task review is free. You can also ask for a free 20-minute call on the form. If a build makes sense, we’ll quote before you commit.</p>
+          <p>When AI saves us time on the build, we factor that saving into your quote.</p>
+        </details>
+        <details>
+          <summary>Who owns it if Rebel Dev stops trading? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+          <p>You always own your data. Buy outright and you own the file or source code, so you can take it to another developer.</p>
+          <p>On a monthly plan, we agree the handover terms in writing so you know how to take your software with you. You can export your data for free.</p>
+        </details>
+        <details>
+          <summary>How long will it take? What if I need changes? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+          <p>Your quote includes a timeline. Larger software projects typically take four to twelve weeks.</p>
+          <p>Small adjustments are part of the build. For larger changes, we agree a separate fixed price with you first.</p>
         </details>
         <details id="ai-project">
-          <summary>Can you finish something I started with AI? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Yes. We’ll review what you’ve built, reuse what works and quote for what’s left. We can fix one problem or take the project through testing, launch and ongoing support.</p>
-          <p>For example, your app might already turn an emailed order into an invoice. We’ll also check what happens if the order changes or the same email arrives twice.</p>
-          <p><a href="#contact" data-interest="Existing project">Get my free task review</a> or <a href="ai-app-support.html">see what to check in an AI-built app</a>.</p>
-        </details>
-        <details id="pilot-terms">
-          <summary>What can I get for £49 a month? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Choose one small project, such as a dashboard fed by one spreadsheet, a five-page business website, a chatbot that answers FAQs or an automated weekly report.</p>
-          <p>More complex work, like connecting several systems, costs more. We agree the scope, monthly price and any usage limits in writing before we start.</p>
-        </details>
-        <details id="free-build">
-          <summary>How does the free build work? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>We waive the build fee on your first monthly project. Try the finished version for 14 days. You only start paying if you choose to keep it. In return, we ask for a short case study that you approve before publication.</p>
-          <p>Your price stays fixed for 12 months. Hosting, backups, maintenance and support are included. You can cancel with 30 days’ notice and export your data for free.</p>
-        </details>
-        <details>
-          <summary>How much does a new spreadsheet cost? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Fixing one issue in an existing file, like a formula giving the wrong total, starts at £39. A new Excel tracker, calculator or reusable report starts at £99. Both are one-off jobs. <a href="excel-automation.html">Try our Excel reporting example</a> or <a href="assets/weekly-orders.xlsx" download>download the workbook</a>.</p>
-        </details>
-        <details id="build-options">
-          <summary>What’s included in a one-off project? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>For Excel projects, we hand over a working file you can edit. A business website with up to five pages and an enquiry form starts at £495. A custom tool like a quote calculator starts at £1,495. For larger builds such as <a href="bespoke-software.html">bespoke customer portals and job trackers</a>, we’ll give you a fixed quote.</p>
-          <p>One-off websites and apps include the source code and 60 days of bug fixes. Hosting, domains and third-party services are separate. We’ll flag any running costs before you commit.</p>
-        </details>
-        <details>
-          <summary>Who owns the software? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>You always own your data. If you buy outright, you own the source code too. On a monthly plan, we’ll agree the handover terms in writing so you know how to take your software with you.</p>
-        </details>
-        <details>
-          <summary>How long will it take? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>It depends on the job. We’ll give you a timeline with your quote. Larger software projects typically take four to twelve weeks.</p>
+          <summary>Can you finish an app I started with AI? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
+          <p>Yes. We review what you’ve built, keep what works and quote for the remaining work. That could be one fix or testing, launch and ongoing support.</p>
+          <p>If your app turns orders into invoices, we’ll check what happens when the same order arrives twice. <a href="ai-app-support.html">See how we test an AI-built app</a>.</p>
         </details>
         <details>
           <summary>Can you look after software or spreadsheets we already use? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Yes. We can take care of fixes, updates and ongoing support, even if someone else built the original. We’ll review what you have and agree the work and costs with you first.</p>
-        </details>
-        <details>
-          <summary>Can I change the plan once we start? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Yes. Small adjustments are part of the build. For larger changes we agree a separate fixed price with you first.</p>
+          <p>Yes, even if someone else built them. We can handle fixes, updates and ongoing support. We’ll agree the work and costs with you first.</p>
         </details>
         <details>
           <summary>Can you visit our business? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
-          <p>Yes. We can visit you anywhere in the UK to see how your team works, or we can start with a video call.</p>
+          <p>Yes. We can visit anywhere in the UK to see how your team works, or we can start with a video call.</p>
         </details>
       </div>
     </div>

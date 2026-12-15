@@ -248,7 +248,7 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
   @keyframes flow { from { stroke-dashoffset: 12 } to { stroke-dashoffset: -100 } }
   @keyframes prepared { from { opacity: .25; translate: 0 .85em } }
   @supports (animation-timeline: view()) {
-    :is(.case-photo, .time-box, .work .scene, .guide-example, .journey li) {
+    :is(.case-photo, .time-box, .work .scene, .guide-example, .build-steps li) {
       animation: enter-section linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 42%;
@@ -256,11 +256,6 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
     @keyframes enter-section { from { opacity: .78; translate: 0 .8rem } }
   }
 }
-.assurances { background: #111216; border-block: 1px solid #ffffff15 }
-.assurances ul { display: grid; grid-template-columns: repeat(4,1fr); padding-block: 2.06rem; max-width: 73rem }
-.assurances li { display: flex; align-items: center; justify-content: center; gap: .82rem; padding-block: .16rem; font-size: 1.06rem; color: #ebebed; line-height: 1.3; font-weight: 580; letter-spacing: -.02em }
-.assurances li + li { border-left: 1px solid #ffffff24 }
-.assurances .icon { color: var(--yellow); width: 1.75rem; height: 1.75rem; stroke-width: 1.72 }
 
 /* Examples of finished work. Each scene scales with its column. */
 .solutions, .time-section, .pricing, .faq {
@@ -371,11 +366,11 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .journey .icon { width: 1.1em }
 .eta { font-size: .92em; color: #cdced4 }
 .eta b { color: white }
-.gallery-intro a, .price-intro a {
+.gallery-intro a {
   color: var(--black); font-weight: 670; text-decoration: underline; text-underline-offset: .24em;
   text-decoration-color: #e4ae00; text-decoration-thickness: 2px;
 }
-.gallery-intro a:hover, .price-intro a:hover { text-decoration-color: currentColor }
+.gallery-intro a:hover { text-decoration-color: currentColor }
 .other-work {
   margin-top: 3rem; border-radius: 1.3rem; background: #fff; border: 1px solid #e1e1e0;
   display: grid; grid-template-columns: auto 1fr auto; gap: clamp(1.6rem,3vw,2.65rem);
@@ -405,7 +400,6 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .idea-art span:last-child .icon { width: 60%; height: 60% }
 .price-intro { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem }
 .price-intro p { max-width: 25em; letter-spacing: -.012em; font-size: 1.085rem; margin-bottom: .1rem }
-.price-intro a { display: block; width: fit-content; margin-top: .15rem }
 
 /* Time estimate */
 .time-section { padding-block: clamp(3rem, 5vw, 5rem) clamp(4.5rem, 7.4vw, 7rem) }
@@ -460,17 +454,67 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .job-flow .icon { color: var(--yellow); width: 1.3em; height: 1.3em }
 .job-flow li + li .icon:first-child { width: 1.17em; color: #93969f; margin-right: .32rem }
 
+/* The build process */
+.build-steps { border-top: 1px solid var(--line); background: #131419; padding-block: clamp(3rem,5.6vw,5.4rem) }
+.build-steps h2 { font-size: clamp(2rem, 3.4vw, 3.25rem) }
+.build-steps ol { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 2.65rem }
+.build-steps li { position: relative; padding-right: clamp(1rem,2.5vw,2.5rem) }
+.build-steps li:last-child { padding-right: 0 }
+.build-steps li:not(:last-child)::after {
+  content: ''; position: absolute; left: 4rem; right: .8rem; top: 1.5rem; height: 1px;
+  background: repeating-linear-gradient(to right, #878274 0 5px, transparent 5px 11px);
+}
+.build-steps li span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .92rem; color: var(--yellow); background: #ffca2815 }
+.build-steps .icon { width: 1.55rem; height: 1.55rem }
+.build-steps h3 { font-size: clamp(1.17rem, 1.6vw, 1.4rem); margin: 1.16rem 0 .6rem }
+.build-steps p { font-size: 1rem; max-width: 19em }
+@media (max-width: 54rem) {
+  .build-steps ol { grid-template-columns: 1fr 1fr; gap: 2rem }
+  .build-steps li { padding: 0 }
+  .build-steps li:nth-child(2)::after { display: none }
+}
+@media (max-width: 39rem) {
+  .build-steps ol { grid-template-columns: 1fr; gap: 0; margin-top: 1.8rem }
+  .build-steps li { padding: 0 0 1.45rem 4rem }
+  .build-steps li:last-child { padding-bottom: 0 }
+  .build-steps li span { position: absolute; left: 0 }
+  .build-steps li:not(:last-child)::after {
+    display: block; width: 1px; height: auto; left: 1.5rem; top: 3.4rem; bottom: .42rem;
+    background: repeating-linear-gradient(to bottom, #878274 0 5px, transparent 5px 11px);
+  }
+  .build-steps h3 { margin: .08rem 0 .4rem }
+  .build-steps p { max-width: none }
+}
+
 /* Monthly running costs versus fixed projects */
-.plans { display: grid; gap: 1.5rem; grid-template-columns: 1fr 1fr }
+.plans { display: grid; align-items: stretch; gap: 1.5rem; grid-template-columns: 1fr 1fr }
 .plan {
   background: white; border: 1px solid #dedfe1; display: flex; flex-direction: column;
   border-radius: 1.5rem; padding: clamp(1.6rem,3.1vw,2.9rem); box-shadow: 0 6px 20px #16171a04;
 }
 .plan h3 { font-size: clamp(1.58rem,2.05vw,1.92rem); display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
 .pilot { background: var(--yellow); border-color: var(--yellow); --muted: #332500; --line: #33250042 }
-.fee { display: inline-block; color: var(--yellow); background: var(--black); border-radius: 2rem; font-size: .86rem; font-weight: 680; letter-spacing: -.01em; line-height: 1.4; padding: .35rem .75rem; white-space: nowrap }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin-top: 1.1rem; font-size: 1.12rem; font-weight: 580 }
 .price strong { font-size: clamp(2.65rem,4.4vw,4.1rem); letter-spacing: -.055em; font-weight: 735; line-height: 1.12 }
+.plans:has(details[open]) { align-items: start }
+.plan details { margin-top: auto; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem }
+.plan summary {
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  list-style: none; font-size: 1.05rem; font-weight: 680; letter-spacing: -.018em; line-height: 1.4;
+  min-height: 2.75rem; padding-top: 1rem;
+}
+.plan summary::-webkit-details-marker { display: none }
+.plan details[open] .icon { transform: rotate(45deg) }
+.plan details p { font-size: 1rem }
+.pilot li { text-wrap: pretty }
+.price-foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin: 2.4rem 0 0 }
+.price-foot h3 { font-size: 1.38rem }
+.price-foot p { margin-top: .45rem; font-size: 1.04rem }
+.price-foot .button { flex: none }
+@media (max-width:46rem) {
+  .price-foot { flex-direction: column; text-align: center; gap: 1.1rem; margin-top: 2rem }
+  .price-foot .button { width: 100% }
+}
 .plan p { margin-top: 1rem; font-size: 1.065rem; letter-spacing: -.008em }
 .plan ul, .plan table { margin-block: 1.38rem 1.65rem }
 .plan ul { padding-top: 1.3rem; border-top: 1px solid var(--line) }
@@ -485,17 +529,8 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .plan tbody tr { border-top: 1px solid #e3e4e6 }
 .plan td { font-weight: 710; font-variant-numeric: tabular-nums; padding-block: .66rem }
 .plan td, .plan th:last-child { text-align: right }
-.plan .button { min-height: 3.35rem; margin-top: 1.32rem }
-.plan .ghost { color: var(--black); border-color: #b3b5bb }
-.plan .ghost:hover { border-color: var(--black); background: var(--paper) }
-.plan .terms, .offer-note { margin-top: auto; width: fit-content; font-size: .95rem; font-weight: 530 }
-.offer-note { max-width: 31em; text-wrap: pretty; color: var(--muted) }
-.offer-note .terms { font-weight: 680 }
-.price-foot { text-align: center; margin-top: 1.8rem; font-size: 1.05rem }
-.price-foot a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 650; color: var(--black) }
-.price-foot .icon { width: 1.06rem }
-.terms, .price-foot a, .questions a, .policy a, .fine a, #formError a, .cookie a, .text-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
-.terms:hover, .price-foot a:hover, .questions a:hover { text-decoration-thickness: 2px }
+.plan details a, .questions a, .policy a, .fine a, #formError a, .cookie a, .text-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
+.plan details a:hover, .questions a:hover { text-decoration-thickness: 2px }
 .faq { border-top: 1px solid var(--line) }
 .questions summary {
   width: 100%; display: flex; align-items: center; text-align: left; gap: 1rem; letter-spacing: inherit;
@@ -605,7 +640,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .actions { gap: .7rem }
   .actions .button { padding-inline: 1.23rem }
   .split { gap: 3rem }
-  .assurances li { font-size: 1rem; gap: .65rem }
 }
 @media (max-width: 64rem) {
   :root { --header: 4.5rem }
@@ -624,8 +658,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .hero h1 { font-size: 6.25vw }
   .hero p { font-size: 1.05rem; margin-top: 1.2rem }
   .actions .button { font-size: .93rem; min-height: 3.1rem; padding-inline: 1rem; gap: .42rem }
-  .assurances li { text-align: center; flex-direction: column; padding-block: .15rem }
-  .assurances ul { padding-block: 1.65rem }
 }
 @media (max-width: 46rem) {
   :root { --header: 4.3rem }
@@ -643,11 +675,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .actions .button .icon { width: 1.14rem; height: 1.14rem }
   .hero::before { background: radial-gradient(ellipse 70% 40% at 50% 77%,#efa40036,transparent) }
   .hero::after { mask-image: radial-gradient(ellipse 70% 40% at 50% 80%, #0008, transparent) }
-  .assurances ul { grid-template-columns: repeat(2,1fr); padding-block: 1.4rem; row-gap: 1.4rem }
-  .assurances li { flex-direction: row; justify-content: flex-start; font-size: .91rem; padding-left: 4%; text-align: left; gap: .52rem }
-  .assurances li:nth-child(2) { grid-column: 1; grid-row: 2 }
-  .assurances li + li { border-left: none }
-  .assurances .icon { width: 1.4rem; height: 1.4rem }
   h2, .portal h1, .policy-wrap h1 { font-size: clamp(2rem, 9vw, 2.9rem); margin-top: .75rem }
   .eyebrow { font-size: .765rem }
   .logo { font-size: 1.14rem }
@@ -660,7 +687,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .nav-row { gap: .35rem }
   .actions { gap: .5rem }
   .actions .button { padding-inline: .75rem }
-  .assurances li { padding-left: 0; font-size: .865rem }
 }
 @media (max-width: 22rem) {
   .actions .icon, .nav-row .small .icon { display: none }
@@ -668,8 +694,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .hero-grid { padding-top: 1.9rem }
   .hero-copy .eyebrow { font-size: .7rem; letter-spacing: .075em; gap: .3rem }
   .hero .actions .button { padding-inline: .42rem; font-size: .875rem }
-  .assurances li { font-size: .8rem; gap: .35rem }
-  .assurances .icon { width: 1.16rem; height: 1.16rem }
 }
 @media (max-width: 70rem) {
   .work-grid { column-gap: 1.4rem; row-gap: 2.35rem }
@@ -699,7 +723,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .job-flow li + li .icon:first-child { margin-right: 0 }
   .plans { gap: 1.1rem }
   .plan { padding: 1.55rem }
-  .plan .button { padding-inline: .85rem }
 }
 @media (max-width: 56rem) {
   .time-box { grid-template-columns: 1fr; gap: .9rem; padding: 1.15rem }
@@ -718,7 +741,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .case .split p:not(.fine) { margin-block: 1rem 1.35rem }
   .plan { padding: 1.35rem }
   .plan h3 { font-size: 1.36rem; gap: .5rem }
-  .fee { font-size: .76rem; padding-inline: .55rem }
   .plan li { font-size: .95rem }
 }
 @media (max-width: 46rem) {
@@ -728,7 +750,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .work p { margin-top: .32rem }
   .gallery-intro { margin-bottom: 1.6rem }
   .gallery-intro p { font-size: 1rem }
-  .price-foot { text-wrap: balance; font-size: 1rem }
   .time-section { padding: 2.5rem 0 3.5rem }
   .time-box { padding: .7rem; gap: 1.4rem; border-radius: 1.4rem }
   .time-controls { padding: .85rem .65rem 0 }
@@ -754,12 +775,9 @@ dialog p { margin: .8rem 0 1.35rem }
   .job-flow { gap: .6rem }
   .plans { grid-template-columns: 1fr; gap: 1.12rem }
   .plan h3 { font-size: 1.52rem }
-  .plan .button { min-height: 3rem }
   .plan td { padding-block: .56rem }
   .plan ul, .plan table { margin-block: 1.1rem 1.45rem }
-  .plan .terms, .offer-note { font-size: .91rem }
   .pricing .section-title { margin-bottom: 1.8rem }
-  .price-foot { margin-top: 1.35rem }
 }
 @media (max-width: 24rem) {
   .time-controls { padding-inline: .35rem }
@@ -768,7 +786,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .job-flow li { font-size: .92rem }
   .plan { padding-inline: 1.15rem }
   .plan h3 { font-size: 1.32rem }
-  .plan .button { font-size: .93rem }
 }
 @media (max-width: 65rem) {
   .price-intro p { max-width: 23em; font-size: 1.02rem }
@@ -788,7 +805,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .other-work p { text-wrap: pretty; max-width: 26em }
   .other-work .button { min-height: 3rem; font-size: .97rem }
   .gallery-intro a { white-space: nowrap }
-  .price-intro a { margin-top: .3rem }
   .idea-art { font-size: .69rem }
 }
 @media (max-width: 65rem) {
