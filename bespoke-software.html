@@ -151,23 +151,33 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css?v=6" />
-<script src="assets/site.js?v=6" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=7" />
+<script src="assets/site.js?v=7" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="navigation">
   <div class="wrap nav-row">
     <a href="/" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+    <button type="button" class="icon-button burger" aria-expanded="false" aria-label="Menu" aria-controls="menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button>
     <nav id="menu" class="nav-links" aria-label="Main">
-      <a href="/#capabilities">What we build</a>
+      <details class="service-dropdown">
+        <summary>Services <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
+        <div class="service-options">
+          <span class="eyebrow">Services</span>
+          <a href="excel-automation.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#sheet"></use></svg> Excel help &amp; automation</a>
+          <a href="business-process-automation.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#workflow"></use></svg> Business process automation</a>
+          <a href="bespoke-software.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#code-xml"></use></svg> Bespoke software</a>
+          <a href="ai-app-support.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#sparkles"></use></svg> Help with AI-built apps</a>
+        </div>
+      </details>
+      <a href="/#capabilities">Examples</a>
       <a href="/#time">Time calculator</a>
       <a href="/#case">Our work</a>
       <a href="/#pricing">Pricing</a>
-      <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#lock-keyhole"></use></svg> Customer portal</a>
+      <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#lock-keyhole"></use></svg> Customer portal</a>
     </nav>
-    <a href="#contact" class="button primary small talk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#message-circle-more"></use></svg> Let’s talk</a>
-    <button type="button" class="icon-button burger" aria-expanded="false" aria-label="Menu" aria-controls="menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button>
+    <a href="#contact" class="button primary small talk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#message-circle-more"></use></svg> Let’s talk</a>
   </div>
 </header>
 
@@ -186,8 +196,8 @@
       <div class="service-picture" aria-hidden="true">
         <div class="scene tracking" aria-hidden="true">
             <div class="paper package">
-              <div class="parcel-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#package"></use></svg> <b>Order #1068</b><i>On its way</i></div>
-              <div class="journey"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#truck"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#map-pin"></use></svg></span></div>
+              <div class="parcel-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#package"></use></svg> <b>Order #1068</b><i>On its way</i></div>
+              <div class="journey"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#truck"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#map-pin"></use></svg></span></div>
               <div class="eta">Delivery today <b>2pm – 4pm</b></div>
             </div>
           </div>
@@ -204,15 +214,15 @@
       </div>
       <ul class="guide-steps">
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>The office needs a job tracker</h3><p>Turn an accepted quote into a job with an owner, due date and status. Everyone can see what still needs doing.</p></div>
         </li>
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>The team needs a way to update it</h3><p>Staff record progress from the job itself. The office can check completion without ringing around or merging different copies of a file.</p></div>
         </li>
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>The customer needs an answer</h3><p>A customer portal can show the agreed delivery window and invoice for their order while keeping internal notes for your staff.</p></div>
         </li>
       </ul>
@@ -226,15 +236,15 @@
       </div>
       <div class="questions">
         <details>
-          <summary>How much does bespoke software cost? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>How much does bespoke software cost? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>A single tool, such as a custom quote calculator, starts at £1,495 to buy outright. A portal with accounts, permissions and connections to other systems needs a tailored quote. We agree scope and running costs first.</p>
         </details>
         <details>
-          <summary>Will my team get to test it? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>Will my team get to test it? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>Yes. We’ll choose a job your team knows well, walk through a working version and check what happens when a job changes, goes on hold or gets cancelled. You can review it before launch.</p>
         </details>
         <details>
-          <summary>Can you manage it after launch? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>Can you manage it after launch? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>Yes. We can agree hosting, maintenance and ongoing support. A one-off app purchase includes the source code and 60 days of bug fixes. <a href="/#pricing">See the monthly and one-off options</a>.</p>
         </details>
       </div>
@@ -246,7 +256,7 @@
         <span id="describe" class="eyebrow">Let’s talk</span>
         <h2 id="contact-title">What’s slowing <em>you down?</em></h2>
         <p>I’m Nathan, founder of Rebel Dev. Tell me who needs to use the system and what they should be able to do. A real example of a typical job is a good place to start. I’ll reply within one working day with a suggestion or a couple of questions. The first review is free.</p>
-        <a class="address" href="mailto:contact@rebeldev.co.uk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#mail"></use></svg> contact@rebeldev.co.uk</a>
+        <a class="address" href="mailto:contact@rebeldev.co.uk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#mail"></use></svg> contact@rebeldev.co.uk</a>
         <img src="assets/contact.webp" alt="" width="960" height="640" loading="lazy" />
       </div>
       <form id="contactForm" action="https://formspree.io/f/mojylrdq" method="post">
@@ -254,7 +264,7 @@
         <div class="example-note" id="example-note" hidden>
           <span id="example-label"></span>
           <input type="hidden" name="example" disabled>
-          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button>
+          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button>
         </div>
         <label>What would you like help with?
           <textarea name="message" id="message" rows="4" placeholder="Tell me who needs to use the system and what they should be able to do. A real example of a typical job is a good place to start." required></textarea>
@@ -285,8 +295,8 @@
 </main>
 
 <dialog id="success" aria-labelledby="success-heading">
-  <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button></form>
-  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#circle-check"></use></svg>
+  <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button></form>
+  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#circle-check"></use></svg>
   <h2 id="success-heading">Thanks for getting in touch.</h2>
   <p>Nathan will reply within one working day.</p>
 </dialog>

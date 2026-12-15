@@ -151,23 +151,33 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css?v=6" />
-<script src="assets/site.js?v=6" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=7" />
+<script src="assets/site.js?v=7" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="navigation">
   <div class="wrap nav-row">
     <a href="/" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+    <button type="button" class="icon-button burger" aria-expanded="false" aria-label="Menu" aria-controls="menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button>
     <nav id="menu" class="nav-links" aria-label="Main">
-      <a href="/#capabilities">What we build</a>
+      <details class="service-dropdown">
+        <summary>Services <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
+        <div class="service-options">
+          <span class="eyebrow">Services</span>
+          <a href="excel-automation.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#sheet"></use></svg> Excel help &amp; automation</a>
+          <a href="business-process-automation.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#workflow"></use></svg> Business process automation</a>
+          <a href="bespoke-software.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#code-xml"></use></svg> Bespoke software</a>
+          <a href="ai-app-support.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#sparkles"></use></svg> Help with AI-built apps</a>
+        </div>
+      </details>
+      <a href="/#capabilities">Examples</a>
       <a href="/#time">Time calculator</a>
       <a href="/#case">Our work</a>
       <a href="/#pricing">Pricing</a>
-      <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#lock-keyhole"></use></svg> Customer portal</a>
+      <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#lock-keyhole"></use></svg> Customer portal</a>
     </nav>
-    <a href="#contact" class="button primary small talk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#message-circle-more"></use></svg> Let’s talk</a>
-    <button type="button" class="icon-button burger" aria-expanded="false" aria-label="Menu" aria-controls="menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button>
+    <a href="#contact" class="button primary small talk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#message-circle-more"></use></svg> Let’s talk</a>
   </div>
 </header>
 
@@ -180,17 +190,17 @@
         <p>Fix a formula that keeps breaking, combine exports or turn hours of copying and pasting into a weekly report you can refresh.</p>
         <div class="actions">
           <a class="button primary" href="#contact" data-interest="Excel help">Get Excel help</a>
-          <a class="button ghost" download href="assets/weekly-orders.xlsx"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#download"></use></svg> Sample workbook</a>
+          <a class="button ghost" download href="assets/weekly-orders.xlsx"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#download"></use></svg> Sample workbook</a>
         </div>
       </div>
       <div class="service-picture" aria-hidden="true">
         <div class="scene sales" aria-hidden="true">
             <div class="paper ledger">
-              <div class="ledger-top"><span><small>Weekly sales</small><b>£8,420</b></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#chart-no-axes-combined"></use></svg></div>
+              <div class="ledger-top"><span><small>Weekly sales</small><b>£8,420</b></span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#chart-no-axes-combined"></use></svg></div>
               <div class="columns"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
             </div>
-            <div class="paper delivered"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#mail-check"></use></svg> Report sent</div>
+            <div class="paper delivered"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#mail-check"></use></svg> Report sent</div>
           </div>
       </div>
     </div>
@@ -205,15 +215,15 @@
       </div>
       <ul class="guide-steps">
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>Change the week</h3><p>In cell C5 on Report, change 14 December 2026 to 7 December 2026. The daily sales and outstanding balances update together.</p></div>
         </li>
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>Try a payment</h3><p>On Orders, change an unpaid order in that week to Paid. The balance drops while total sales stay the same.</p></div>
         </li>
         <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#check"></use></svg></span>
+          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
           <div><h3>Use your own figures</h3><p>In a copy, clear B9 to E208 on Orders. Paste up to 200 rows of dates, order IDs, values and payment status. Check the flagged rows before relying on the totals.</p></div>
         </li>
       </ul>
@@ -227,15 +237,15 @@
       </div>
       <div class="questions">
         <details>
-          <summary>Can you fix a single formula? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>Can you fix a single formula? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>Yes. Excel fixes start at £39 as a one-off. Tell us which result you expected and what came out instead. You can use made-up figures to illustrate the problem.</p>
         </details>
         <details>
-          <summary>What if I need a new spreadsheet? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>What if I need a new spreadsheet? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>A new workbook starts at £99. We can build a tracker, a quote calculator or a report around the columns your software already exports. You get an editable Excel file.</p>
         </details>
         <details>
-          <summary>Can you automate reports from several systems? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#plus"></use></svg></summary>
+          <summary>Can you automate reports from several systems? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#plus"></use></svg></summary>
           <p>Yes. If your report needs a scheduled import, checks for missing records and automatic delivery, we’ll look at <a href="business-process-automation.html">connecting your systems</a>. We agree any ongoing running costs before work starts.</p>
         </details>
       </div>
@@ -247,7 +257,7 @@
         <span id="describe" class="eyebrow">Let’s talk</span>
         <h2 id="contact-title">What’s slowing <em>you down?</em></h2>
         <p>I’m Nathan, founder of Rebel Dev. Tell me what’s going wrong in Excel or which report takes too long. A brief example with dummy figures is enough. I’ll reply within one working day with a suggestion or a couple of questions. The first review is free.</p>
-        <a class="address" href="mailto:contact@rebeldev.co.uk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#mail"></use></svg> contact@rebeldev.co.uk</a>
+        <a class="address" href="mailto:contact@rebeldev.co.uk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#mail"></use></svg> contact@rebeldev.co.uk</a>
         <img src="assets/contact.webp" alt="" width="960" height="640" loading="lazy" />
       </div>
       <form id="contactForm" action="https://formspree.io/f/mojylrdq" method="post">
@@ -255,7 +265,7 @@
         <div class="example-note" id="example-note" hidden>
           <span id="example-label"></span>
           <input type="hidden" name="example" disabled>
-          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button>
+          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button>
         </div>
         <label>What would you like help with?
           <textarea name="message" id="message" rows="4" placeholder="Tell me what’s going wrong in Excel or which report takes too long. A brief example with dummy figures is enough." required></textarea>
@@ -286,8 +296,8 @@
 </main>
 
 <dialog id="success" aria-labelledby="success-heading">
-  <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#x"></use></svg></button></form>
-  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=6#circle-check"></use></svg>
+  <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#x"></use></svg></button></form>
+  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#circle-check"></use></svg>
   <h2 id="success-heading">Thanks for getting in touch.</h2>
   <p>Nathan will reply within one working day.</p>
 </dialog>

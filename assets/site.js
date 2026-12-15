@@ -37,29 +37,50 @@ function setupConsent() {
 function setupMenu() {
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('#menu');
-  const compact = matchMedia('(max-width: 56rem)');
+  const services = nav.querySelector('.service-dropdown');
+  const toggle = services.querySelector('summary');
+  const compact = matchMedia('(max-width: 64rem)');
+
   function show(open) {
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
+    if (open) nav.scrollTop = 0;
   }
   function resize() {
     show(false);
     burger.hidden = !compact.matches;
+    // On phones one tap on the menu reveals all four links.
+    services.open = compact.matches;
   }
   resize();
   compact.addEventListener('change', resize);
   burger.addEventListener('click', () => show(!nav.classList.contains('open')));
+  toggle.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    services.open = true;
+    services.querySelector('a').focus();
+  });
   document.addEventListener('click', event => {
-    if (!burger.contains(event.target)) show(false);
+    if (compact.matches) {
+      if (!burger.contains(event.target)) show(false);
+    } else if (!services.contains(event.target) || event.target.closest('a')) {
+      services.open = false;
+    }
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key !== 'Escape') return;
+    if (compact.matches && nav.classList.contains('open')) {
       show(false);
       burger.focus();
+    } else if (!compact.matches && services.open) {
+      services.open = false;
+      toggle.focus();
     }
   });
   document.addEventListener('focusin', event => {
-    if (!event.target.closest('.navigation')) show(false);
+    if (!services.contains(event.target) && !compact.matches) services.open = false;
+    if (!nav.contains(event.target) && !burger.contains(event.target)) show(false);
   });
 }
 
