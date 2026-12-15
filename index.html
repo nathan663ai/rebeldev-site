@@ -73,11 +73,11 @@
   <div class="wrap nav-row">
     <a href="#top" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
     <nav id="menu" class="nav-links" aria-label="Main">
-      <a href="#capabilities">What we build</a>
       <a href="#case">Our work</a>
+      <a href="#capabilities">What we build</a>
       <a href="#process">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQs</a>
+      <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock-keyhole"></use></svg> Customer portal</a>
     </nav>
     <a href="#contact" class="button primary small talk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#message-circle-more"></use></svg> Let’s talk</a>
     <button type="button" class="icon-button burger" aria-expanded="false" aria-label="Menu" aria-controls="menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
@@ -90,10 +90,10 @@
       <div class="hero-copy">
         <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code-xml"></use></svg> Custom software studio</div>
         <h1 id="headline">Less busywork.<br><em>More business.</em></h1>
-        <p>We build custom software, automations and AI tools that take repetitive work off your team’s hands.</p>
+        <p>We build software so your team can stop retyping orders, chasing updates and rebuilding reports.</p>
         <div class="actions">
-          <a class="button primary" href="#contact" data-interest="Free 20-minute call"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar-days"></use></svg> Book a free call</a>
-          <a class="button ghost try-quote" href="#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-play"></use></svg> Try a demo</a>
+          <a class="button primary" href="#contact" data-interest="Free task review">Free task review <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="button ghost" href="#case">See our work</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -113,28 +113,40 @@
     </ul>
   </div>
 
+  <section class="section case" id="case" aria-labelledby="result">
+    <div class="wrap split">
+      <img src="assets/logistics.webp" alt="A yellow lorry on a winding road through the Highlands" class="case-photo" width="1200" height="900" loading="lazy" />
+      <div>
+        <span class="eyebrow">Our work · UK logistics</span>
+        <h2 id="result"><em>20+ hours</em> saved<br> every week.</h2>
+        <p>A logistics team used four systems and a spreadsheet to manage quotes, jobs and invoices. Working inside the business, our founder Nathan built one tool so the team only enters each job once.</p>
+        <a href="#contact" class="button ghost" data-interest="Free task review">I have a similar task <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
   <section class="section solutions" id="capabilities" aria-labelledby="help">
     <div class="wrap">
-      <div class="section-title">
+      <div class="section-title" id="familiar">
         <span class="eyebrow">What we build</span>
         <h2 id="help">How can we help?</h2>
       </div>
       <div class="showcase">
         <div class="service-picker">
           <div class="service">
-            <h3><button type="button" aria-expanded="true" aria-controls="order-info orders"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#workflow"></use></svg> Automate repetitive tasks <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
+            <h3><button type="button" aria-expanded="true" aria-controls="order-info orders"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#workflow"></use></svg> Stop retyping orders <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
             <p id="order-info">Connect your existing systems so a new order creates an invoice and updates your team automatically.</p>
           </div>
           <div class="service">
-            <h3><button type="button" aria-expanded="false" aria-controls="report-info reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg> See your numbers live <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="report-info reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-combined"></use></svg> Automate weekly reports <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
             <p id="report-info">Bring sales, jobs and invoices into one dashboard. Schedule the reports you used to build by hand.</p>
           </div>
           <div class="service">
-            <h3><button type="button" aria-expanded="false" aria-controls="portal-info tracking"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panels-top-left"></use></svg> Give customers a portal <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="portal-info tracking"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#panels-top-left"></use></svg> Let customers track orders <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
             <p id="portal-info">Let customers check progress, find invoices and track deliveries without calling your office.</p>
           </div>
           <div class="service">
-            <h3><button type="button" aria-expanded="false" aria-controls="answer-info assistant"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Answer questions with AI <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="answer-info assistant"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg> Find answers with AI <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button></h3>
             <p id="answer-info">Give your team an assistant that looks up answers in your own documents and shows where it found them.</p>
           </div>
         </div>
@@ -184,17 +196,6 @@
     </div>
   </section>
 
-  <section class="section case" id="case" aria-labelledby="result">
-    <div class="wrap split">
-      <img src="assets/logistics.webp" alt="A yellow lorry on a winding road through the Highlands" class="case-photo" width="1200" height="900" loading="lazy" />
-      <div>
-        <span class="eyebrow">Our work · UK logistics</span>
-        <h2 id="result"><em>20+ hours</em> saved<br> every week.</h2>
-        <p>One team was juggling four systems and a spreadsheet. Our founder built one tool that carries each quote through to the job and the invoice, cutting out repeat data entry.</p>
-        <a href="#contact" class="button ghost try-quote" data-interest="Pricing engine"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calculator"></use></svg> Try a sample quoting tool</a>
-      </div>
-    </div>
-  </section>
   <section id="process" class="section process" aria-labelledby="steps-title">
     <div class="wrap">
       <div class="section-title">
@@ -205,7 +206,7 @@
         <li>
           <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#messages-square"></use></svg></div>
           <h3>Show us the job</h3>
-          <p>Walk us through it on a free 20-minute call. We’ll tell you if software could help.</p>
+          <p>Describe a repetitive task by email or on a free 20-minute call. We’ll tell you what we’d change.</p>
         </li>
         <li>
           <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-check-2"></use></svg></div>
@@ -285,7 +286,7 @@
         <details id="build-options">
           <summary>What’s included in a full build? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
           <p>Managed builds start at £2,500 plus £199 a month for hosting, monitoring, backups, fixes and ongoing improvements. One-off builds start at £3,500 and include the source code and 60 days of bug fixes. You can host them wherever you like.</p>
-          <p>We’ll quote a fixed price after the free call. You can also <a href="#contact" data-interest="Ongoing partnership">ask about an ongoing partnership</a>.</p>
+          <p>We’ll quote a fixed price once we understand the job. You can also <a href="#contact" data-interest="Ongoing partnership">ask about an ongoing partnership</a>.</p>
         </details>
         <details>
           <summary>How long does a build take? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
@@ -310,42 +311,32 @@
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap split">
       <div class="contact-copy" id="founder">
-        <span class="eyebrow">Let’s talk</span>
+        <span id="describe" class="eyebrow">Let’s talk</span>
         <h2 id="contact-title">What’s slowing <em>you down?</em></h2>
-        <p>I’m Nathan, founder of Rebel Dev. I’ve spent 15 years working in UK businesses. Tell me about one job that takes too long and I’ll reply within one working day.</p>
+        <p>I’m Nathan, founder of Rebel Dev. Tell me about one task that eats up your week. I’ll email you within one working day with what I’d change and whether it’s worth building. The review is free.</p>
         <a class="address" href="mailto:contact@rebeldev.co.uk"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg> contact@rebeldev.co.uk</a>
         <img src="assets/contact.webp" alt="" width="960" height="640" loading="lazy" />
       </div>
       <form id="contactForm" action="https://formspree.io/f/mojylrdq" method="post">
+        <label>What would you like help with?
+          <textarea name="message" id="message" rows="4" placeholder="Every Friday I spend three hours copying orders into Excel for our weekly sales report." required></textarea>
+        </label>
         <div class="fields">
-          <label>Name<input name="name" autocomplete="name" id="name" required></label>
-          <label>Company <span>(optional)</span><input name="company" autocomplete="organization" id="company"></label>
+          <label>Your name<input name="name" autocomplete="name" id="name" required></label>
+          <label>Email<input name="email" id="email" autocomplete="email" type="email" required></label>
         </div>
-        <label>Email<input name="email" id="email" autocomplete="email" type="email" required></label>
         <label>I’m interested in
-          <select id="project" name="project" required>
-            <option selected>Not sure yet</option>
+          <select id="project" name="project">
+            <option selected>Free task review</option>
             <option>Free 20-minute call</option>
             <option>Spreadsheet fix (£249)</option>
             <option>Founding customer pilot</option>
             <option>Custom software</option>
-            <option>Build &amp; managed hosting</option>
-            <option>One-off build</option>
             <option>Ongoing partnership</option>
-            <option>Pricing engine</option>
-            <option>Operations dashboard</option>
-            <option>Internal CRM or quoting tool</option>
-            <option>Reporting and analytics</option>
-            <option>Customer portal or booking system</option>
-            <option>Process automation</option>
-            <option>AI-powered tool</option>
-            <option>Web or mobile app</option>
+            <option>Something else</option>
           </select>
         </label>
-        <label>What could we help with?
-          <textarea name="message" id="message" rows="4" placeholder="We currently spend hours every week on…" required></textarea>
-        </label>
-        <button type="submit" class="button primary">Send enquiry</button>
+        <button type="submit" class="button primary">Get my free review</button>
         <p class="fine">By submitting, you agree to our <a href="privacy.html">privacy policy</a>.</p>
         <p id="formError" role="alert" hidden>We couldn’t send that. Try again or email <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>.</p>
       </form>
@@ -360,35 +351,12 @@
   <p>Nathan will reply within one working day.</p>
 </dialog>
 
-<dialog id="quote" aria-labelledby="quote-title">
-  <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></form>
-  <span class="eyebrow">Interactive demo</span>
-  <h2 id="quote-title">Delivery quote</h2>
-  <p>Change the route, weight or speed to see a sample rate.</p>
-  <div class="fields">
-    <label>Delivery zone
-      <select id="zone"><option>North</option><option>South</option><option>Scotland</option></select>
-    </label>
-    <label>Parcel weight
-      <select id="weight"><option value="8">8 kg</option><option value="12" selected>12 kg</option><option value="25">25 kg</option><option value="40">40 kg</option></select>
-    </label>
-  </div>
-  <fieldset><legend>Delivery speed</legend>
-    <label><input name="speed" type="radio" value="600" checked> Next day</label>
-    <label><input name="speed" type="radio" value="0"> Two days</label>
-  </fieldset>
-  <div class="rate">
-    <span>Sample price <small>ex VAT</small></span>
-    <output for="zone weight" id="total">£48.20</output>
-  </div>
-  <a href="#contact" class="button primary" data-interest="Pricing engine">Discuss a similar tool</a>
-</dialog>
-
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
       <a href="#top" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
       <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>
+      <a href="#faq">FAQs</a>
       <a href="portal.html">Customer portal</a>
       <a href="https://www.linkedin.com/company/rebeldev-uk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>

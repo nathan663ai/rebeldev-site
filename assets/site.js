@@ -166,25 +166,42 @@ function setupExamples() {
   ask(0);
 }
 
-function setupQuote() {
-  const quote = document.querySelector('#quote');
-  for (const link of document.querySelectorAll('.try-quote')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-controls', 'quote');
-    link.addEventListener('click', event => {
-      if (!quote.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
-      quote.showModal();
-    });
+// The sample is public. Private project sign-in belongs on a server.
+// No codes are saved or transmitted. Never put customer data or secrets here.
+function setupPortal() {
+  const form = document.getElementById('projectLogin');
+  const code = document.getElementById('projectCode');
+  const access = document.getElementById('access');
+  const sample = document.getElementById('sampleProject');
+  const error = document.getElementById('portalError');
+  const preview = document.getElementById('sampleLink');
+
+  function clearError() {
+    code.removeAttribute('aria-invalid');
+    error.hidden = true;
   }
-  quote.addEventListener('change', () => {
-    // Sample rate card in pence. These reproduce the original site's three examples.
-    const base = [3020,3375,4190][document.querySelector('#zone').selectedIndex];
-    const kg = Number(document.querySelector('#weight').value);
-    const express = Number(quote.querySelector('input:checked').value);
-    document.querySelector('#total').value = '£' + ((base + kg * 100 + express) / 100).toFixed(2);
+  function showSample() {
+    form.reset();
+    clearError();
+    access.hidden = true;
+    sample.hidden = false;
+    sample.querySelector('h1').focus();
+  }
+  preview.hidden = false;
+  preview.addEventListener('click', showSample);
+  code.addEventListener('input', clearError);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (code.value.trim().toUpperCase() === 'DEMO') return showSample();
+    code.setAttribute('aria-invalid', 'true');
+    error.hidden = false;
+    code.focus();
   });
-  quote.querySelector('a').addEventListener('click', () => quote.close());
+  document.getElementById('leaveSample').addEventListener('click', () => {
+    sample.hidden = true;
+    access.hidden = false;
+    code.focus();
+  });
 }
 
 function setupContact() {
@@ -198,7 +215,7 @@ function setupContact() {
   const update = () => {
     const sheet = project.value === 'Spreadsheet fix (£249)';
     const call = project.value === 'Free 20-minute call';
-    submit.textContent = call ? 'Request a free call' : 'Send enquiry';
+    submit.textContent = call ? 'Request a free call' : project.value === 'Free task review' ? 'Get my free review' : 'Send enquiry';
     if (sheet) {
       message.placeholder = 'What do you do by hand in Excel? A brief description is enough. Please leave out any customer data.';
       return;
@@ -235,16 +252,17 @@ function setupContact() {
     }
     form.reset();
     update();
-    success.showModal();
+    if (success.showModal) success.showModal();
+    else success.setAttribute('open', '');
     if (window.rdAdsAllowed && window.rdGoogleTagLoaded) gtag('event', 'ads_conversion_Contact_Us_1');
   });
 }
 
 setupConsent();
+if (document.querySelector('#projectLogin')) setupPortal();
 if (document.querySelector('#contactForm')) {
   setupMenu();
   setupExamples();
-  setupQuote();
   setupContact();
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => {

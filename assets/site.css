@@ -75,11 +75,14 @@ p { color: var(--muted); text-wrap: pretty }
 /* Header */
 .navigation { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #ffffff12; background: #0b0c0fee; backdrop-filter: blur(18px) }
 .nav-row, .logo, .nav-links { display: flex; align-items: center }
+.nav-row .button { flex-shrink: 0; white-space: nowrap }
 .nav-row { min-height: calc(var(--header) - 1px); justify-content: space-between; gap: 1.5rem }
 .logo { flex: none; gap: .65rem; font-weight: 880; font-size: 1.44rem; line-height: 1; letter-spacing: -.05em; white-space: nowrap }
 .logo img { width: 3.04rem }
 .nav-links { gap: clamp(1.7rem, 2.8vw, 3rem); margin-right: 1.3rem; color: #dedee1; font-size: .97rem; letter-spacing: -.015em; font-weight: 540 }
-.nav-links a { padding-block: .7rem }
+.nav-links a { padding-block: .7rem; white-space: nowrap }
+.nav-portal { display: flex; align-items: center; gap: .45rem }
+.nav-portal .icon { width: 1.02rem; height: 1.02rem; color: var(--yellow) }
 .nav-links a:hover, .footer a:hover, .footer button:hover, .address:hover { color: var(--yellow) }
 .burger[aria-expanded=false] .icon:last-child, .burger[aria-expanded=true] .icon:first-child { display: none }
 
@@ -110,7 +113,8 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 .hero-art { position: absolute; right: -6.2%; width: 57.8%; top: 50%; transform: translateY(-47%); pointer-events: none }
 .hero-art img {
   width: 100%;
-  mask-image: linear-gradient(to right,transparent, black 4%, black 92%,transparent 100%),
+  mask-image: radial-gradient(ellipse 69% 62% at 54% 55%, black 84%, transparent 100%),
+              linear-gradient(to right,transparent, black 4%, black 93%,transparent 100%),
               linear-gradient(transparent, black 2.4%, black 86%, transparent 100%);
   mask-composite: intersect;
 }
@@ -126,6 +130,7 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 .assurances li { display: flex; align-items: center; justify-content: center; gap: .82rem; padding-block: .16rem; font-size: 1.06rem; color: #ebebed; line-height: 1.3; font-weight: 580; letter-spacing: -.02em }
 .assurances li + li { border-left: 1px solid #ffffff24 }
 .assurances .icon { color: var(--yellow); width: 1.75rem; height: 1.75rem; stroke-width: 1.72 }
+
 /* Service examples */
 .showcase { display: grid; grid-template-columns: .93fr 1.07fr; align-items: center; gap: clamp(3rem, 6.8vw, 6.8rem) }
 .service { border-top: 1px solid var(--line) }
@@ -193,7 +198,7 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 }
 
 /* Case study, process and prices */
-.case { padding-top: 1.5rem; scroll-margin-top: 1.5rem }
+.case { padding-bottom: 1rem }
 .case-photo { width: 100%; object-fit: cover; border-radius: 1.6rem; aspect-ratio: 1.32 }
 .split p:not(.fine, #formError), .portal p { margin-block: 1.5rem 1.85rem; font-size: clamp(1.06rem, 1.38vw, 1.2rem); letter-spacing: -.012em; line-height: 1.6 }
 .process, .pricing, .faq { background: var(--paper); color: #141519; --muted: #51535b; --line: #d5d6d9 }
@@ -235,7 +240,8 @@ details p { margin: -.2rem 1rem 1.35rem 0; line-height: 1.64; font-size: 1.04rem
 
 .sheet-link { text-decoration: underline; text-underline-offset: 3px }
 .sheet-link:hover { text-decoration-thickness: 2px }
-/* Enquiries and the interactive quote */
+
+/* Enquiries and confirmation */
 .contact .split { grid-template-columns: .98fr 1.02fr; align-items: start }
 .contact-copy h2 { max-width: 10em }
 .contact-copy p { max-width: 25em }
@@ -248,7 +254,7 @@ details p { margin: -.2rem 1rem 1.35rem 0; line-height: 1.64; font-size: 1.04rem
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
 label, legend { font-size: .96rem; font-weight: 560; display: block; min-width: 0 }
 label span { font-weight: 400; color: var(--muted); font-size: .87rem }
-input:not([type="radio"]), select, textarea {
+input, select, textarea {
   display: block; width: 100%; min-width: 0; height: 3.18rem; line-height: 1.5; border: 1px solid #404147;
   background-color: #0e0f12; border-radius: .75rem; padding: .72rem .95rem; font-size: 1rem; font-weight: 440; margin-top: .43rem;
 }
@@ -270,13 +276,6 @@ dialog[open] { animation: appear .22s ease-out }
 dialog form { position: absolute; top: .93rem; right: .93rem }
 dialog h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin-top: .85rem }
 dialog p { margin: .8rem 0 1.35rem }
-dialog fieldset { margin-top: 1.15rem }
-dialog fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.7rem; margin-right: 1rem; cursor: pointer }
-input[type="radio"] { width: 1.1rem; height: 1.1rem }
-.rate { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #37383c; margin: .8rem 0 1.25rem; padding-top: 1rem; font-weight: 620 }
-.rate small { color: var(--muted); margin-left: .2rem }
-output { color: var(--yellow); font-size: 2.2rem; font-weight: 740; letter-spacing: -.04em }
-dialog .button { width: 100% }
 #success { text-align: center; padding-block: 3rem }
 #success > .icon { width: 3.5rem; height: 3.5rem; color: var(--yellow) }
 #success p { margin: 1rem 0 0 }
@@ -302,11 +301,26 @@ dialog .button { width: 100% }
 .policy a { color: var(--yellow) }
 .policy a:hover, .fine a:hover, .text-link:hover { color: white }
 .portal { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; padding-block: clamp(4rem,10vw,8rem); align-items: center; min-height: calc(100svh - var(--header) - 12rem) }
-.portal .text-link { display: block; width: fit-content; margin-top: 1.4rem; color: var(--muted) }
+.portal-access { width: min(100%, 31rem) }
+.portal .eyebrow .icon { width: 1.1rem; height: 1.1rem }
+.portal .button { width: 100%; margin-top: 1.3rem }
+.portal-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; font-size: .95rem; color: var(--muted) }
+#portalError { color: #ffc3c3; margin: .8rem 0 0; font-size: .95rem }
+.handover { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; border-radius: 1.25rem }
+.handover h2 { margin: 0; font-size: 1.28rem; letter-spacing: -.025em; display: flex; align-items: center; gap: .7rem }
+.handover .icon { color: var(--yellow) }
+.handover .button .icon { color: inherit }
+.portal .handover p { margin: .8rem 0 0; font-size: 1rem }
 /* Small screens */
+@media (max-width: 71rem) {
+  .nav-links { margin-right: 0; gap: 1.22rem; font-size: .91rem }
+  .nav-row { gap: 1rem }
+  .logo { font-size: 1.28rem; gap: .52rem }
+  .logo img { width: 2.65rem }
+  .nav-row .small { min-height: 2.75rem; padding: .68rem 1.12rem; gap: .49rem; font-size: .93rem }
+}
 @media (max-width: 65rem) {
   .wrap { width: 90% }
-  .nav-links { margin-right: 0; gap: 1.6rem }
   .hero-copy { width: 51% }
   .hero-art { width: 57%; right: -6% }
   .hero p { max-width: 90% }
@@ -314,6 +328,10 @@ dialog .button { width: 100% }
   .actions .button { padding-inline: 1.23rem }
   .split { gap: 3rem }
   .assurances li { font-size: 1rem; gap: .65rem }
+}
+@media (min-width: 56.001rem) and (max-width: 61rem) {
+  .nav-row .talk .icon { display: none }
+  .nav-links { gap: 1rem }
 }
 @media (max-width: 56rem) {
   :root { --header: 4.5rem }
@@ -350,7 +368,7 @@ dialog .button { width: 100% }
   .actions .button .icon { width: 1.14rem; height: 1.14rem }
   .hero-art { position: relative; width: 112%; margin: 0 0 -.3rem -6%; right: auto; top: auto; transform: none }
   .hero::after { mask-image: radial-gradient(ellipse 70% 40% at 50% 80%, #0008, transparent) }
-  .hero-art img { mask-image: linear-gradient(to right,transparent, black 3%, black 94%, transparent), linear-gradient(transparent, black 2%, black 90%,transparent) }
+  .hero-art img { mask-image: radial-gradient(ellipse 71% 63% at 54% 55%, black 82%, transparent 100%), linear-gradient(to right,transparent, black 3%, black 94%, transparent), linear-gradient(transparent, black 2%, black 90%,transparent) }
   .assurances ul { grid-template-columns: repeat(2,1fr); padding-block: 1.4rem; row-gap: 1.4rem }
   .assurances li { flex-direction: row; justify-content: flex-start; font-size: .91rem; padding-left: 4%; text-align: left; gap: .52rem }
   .assurances li:nth-child(2) { grid-column: 1; grid-row: 2 }
@@ -376,7 +394,8 @@ dialog .button { width: 100% }
   .hero-grid { padding-top: 2.25rem }
   .assurances li { font-size: .8rem; gap: .35rem }
   .assurances .icon { width: 1.16rem; height: 1.16rem }
-}@media (max-width: 65rem) {
+}
+@media (max-width: 65rem) {
   .showcase { gap: 2.6rem }
   .showroom { padding: 1.6rem }
   .plan { padding: 1.3rem }
@@ -417,8 +436,8 @@ dialog .button { width: 100% }
   .demo header { gap: .45rem }
   .demo header span { font-size: .75rem; padding: .18rem .33rem }
   .timeline li { gap: .7rem }
-  .case { padding-top: .2rem }
-  .case-photo { border-radius: 1.2rem; aspect-ratio: 1.46 }
+  .case { padding-bottom: .2rem }
+  .case-photo { order: 2; border-radius: 1.2rem; aspect-ratio: 1.46 }
   .split p:not(.fine, #formError), .portal p { margin-block: 1.05rem 1.3rem }
   .steps { grid-template-columns: 1fr; gap: 1.7rem }
   .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: .4rem 1rem }
@@ -442,18 +461,14 @@ dialog .button { width: 100% }
   .contact { background-color: var(--black); overflow: clip }
   #contactForm { padding: 1.35rem; border-radius: 1.15rem; gap: 1rem }
   #contactForm .fields { grid-template-columns: 1fr }
-  .portal { min-height: 0 }
-  .portal img { margin-top: 2rem }
+  .portal { min-height: 0; padding-block: 3rem }
+  .portal img { width: min(100%, 22rem); margin: 2rem auto 0 }
   .foot-top, .foot-low { gap: .85rem 1.5rem; padding-block: 1.65rem }
   .foot-top .logo, .foot-top a[href^="mailto"], .foot-low span { flex-basis: 100% }
   .foot-top .logo { margin-bottom: .55rem }
   .cookie { right: 50%; bottom: 1rem; transform: translateX(50%) }
   dialog { padding: 1.4rem }
-  dialog .fields { gap: .6rem }
-  dialog .fields label { font-size: .875rem }
-  dialog select { padding-left: .58rem; padding-right: 1.6rem; background-position: right .45rem center }
   dialog form { right: .45rem; top: .45rem }
-  .rate output { font-size: 2rem }
   .policy-wrap { margin-block: 3rem }
 }
 @media (max-width: 24rem) {
