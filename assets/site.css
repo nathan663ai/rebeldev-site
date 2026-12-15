@@ -247,14 +247,14 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
   .doc-check { animation: prepared .38s 1.79s ease-out backwards }
   @keyframes highlight { from { background-size: 0 100% } to { background-size: 100% 100% } }
   @keyframes flow { from { stroke-dashoffset: 12 } to { stroke-dashoffset: -100 } }
-  @keyframes prepared { from { opacity: .25; translate: 0 .85em } }
+  @keyframes prepared { from { translate: 0 1.1em; scale: .96 } }
   @supports (animation-timeline: view()) {
     :is(.case-photo, .time-box, .work .scene, .guide-example, .build-steps li) {
       animation: enter-section linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 42%;
     }
-    @keyframes enter-section { from { opacity: .78; translate: 0 .8rem } }
+    @keyframes enter-section { from { translate: 0 1rem } }
   }
 }
 
@@ -906,7 +906,7 @@ dialog p { margin: .8rem 0 1.35rem }
 .guide-example div { padding-left: 1.25rem; border-left: .24rem solid #c8c9cc }
 .guide-example div + div { margin-top: 1.55rem; border-left-color: #ecae00 }
 .guide-example dt { font-size: .82rem; font-weight: 820; text-transform: uppercase; letter-spacing: .13em }
-.guide-example dd { font-size: clamp(1.06rem,1.32vw,1.2rem); margin: .35rem 0 0; letter-spacing: -.015em; color: var(--muted) }
+.guide-example dd { font-size: clamp(1.06rem,1.32vw,1.2rem); margin: .35rem 0 0; letter-spacing: -.015em; color: #41434b }
 .guide-example div + div dd { color: #151619; font-weight: 545 }
 .guide-subtitle { margin-bottom: 1.55rem; font-size: clamp(1.4rem,2.15vw,1.95rem) }
 .guide-intro a { font-weight: 700; text-underline-offset: .24em; text-decoration: underline; text-decoration-color: #eeb600; text-decoration-thickness: 2px }
