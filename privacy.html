@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <!-- Google Consent Mode v2: every signal starts denied. The Google tag itself
      only loads once the visitor accepts cookies (see the cookie banner). -->
@@ -14,8 +14,9 @@
   });
   gtag('js', new Date());
   gtag('config', 'AW-17822371244');
+  window.rdProduction = ['rebeldev.co.uk', 'www.rebeldev.co.uk'].includes(location.hostname);
   window.rdLoadGoogleTag = function () {
-    if (window.rdGoogleTagLoaded) return;
+    if (!window.rdProduction || window.rdGoogleTagLoaded) return;
     window.rdGoogleTagLoaded = true;
     gtag('consent', 'update', {
       'ad_storage': 'granted',
@@ -36,105 +37,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy Policy | Rebel Dev</title>
 <meta name="description" content="Rebel Dev privacy policy. What we collect, why, and what we do with it." />
-<meta name="theme-color" content="#f6f4ef" />
+<meta name="theme-color" content="#0b0c0f" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-<style>
-/* REBEL DEV · privacy policy (editorial redesign) */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --paper: #f6f4ef; --paper-2: #efece4; --card: #fffefa;
-  --ink: #121211; --ink-2: #2c2b28; --mute: #67645c; --faint: #8f8b81;
-  --line: #e3dfd5; --line-2: #d2cdc1;
-  --amber: #f0c000; --amber-soft: #fbefc4; --amber-ink: #7a5c00;
-  --on-ink: #f3f1ea;
-  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --gutter: clamp(20px, 4.5vw, 56px);
-  --shadow-sm: 0 1px 2px rgba(18,18,17,0.05), 0 2px 8px rgba(18,18,17,0.04);
-  --shadow-lg: 0 2px 6px rgba(18,18,17,0.06), 0 24px 60px -18px rgba(18,18,17,0.28);
-}
-html { -webkit-text-size-adjust: 100%; overflow-x: hidden; width: 100%; }
-body { font-family: var(--sans); font-size: 16px; line-height: 1.6; background: var(--paper); color: var(--ink); overflow-x: hidden; width: 100%; min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-img, svg { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input { font-family: inherit; color: inherit; }
-::selection { background: var(--amber); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(246,244,239,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.site-header .inner { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); height: 68px; display: flex; align-items: center; justify-content: space-between; }
-.logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; }
-.logo-icon { height: 30px; width: auto; }
-.back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 500; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); transition: border-color .2s var(--ease); }
-.back-link svg { width: 15px; height: 15px; transition: transform .2s var(--ease); }
-.back-link:hover { border-color: var(--ink); }
-.back-link:hover svg { transform: translateX(-3px); }
-
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
-.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--amber); border-radius: 2px; }
-
-.site-footer { margin-top: auto; background: var(--ink); color: #a9a59a; }
-.site-footer .inner { max-width: 1240px; margin: 0 auto; padding: 26px var(--gutter); display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 0.74rem; }
-.site-footer .legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.site-footer a { transition: color .2s var(--ease); }
-.site-footer a:hover { color: var(--amber); }
-.footer-social { display: inline-flex; align-items: center; gap: 8px; }
-.footer-social svg { width: 15px; height: 15px; }
-
-.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 150; max-width: 400px; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow-lg); }
-.cookie-banner[hidden] { display: none; }
-.cookie-banner p { font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); }
-.cookie-banner p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 2px; }
-.cookie-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.cookie-btn { font-size: 0.88rem; font-weight: 500; padding: 9px 16px; border-radius: 8px; border: 1px solid transparent; }
-.cookie-btn.accept { background: var(--ink); color: var(--on-ink); }
-.cookie-btn.decline { background: transparent; color: var(--ink); border-color: var(--line-2); }
-.cookie-btn.decline:hover { border-color: var(--ink); }
-@media (max-width: 480px) { .cookie-banner { max-width: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; } }
-
-.portal-main { flex: 1; padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) clamp(4rem, 8vw, 6rem); }
-.policy-wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 2.5rem; }
-@media (min-width: 900px) { .policy-wrap { grid-template-columns: 280px 1fr; gap: 4rem; align-items: start; } .policy-head { position: sticky; top: 100px; } }
-.policy-head h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin-top: 1rem; }
-.policy-meta { margin-top: 1rem; font-family: var(--mono); font-size: 0.76rem; color: var(--mute); }
-.policy { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 4.5vw, 52px); box-shadow: var(--shadow-sm); }
-.policy .lead { font-size: clamp(1.15rem, 1.8vw, 1.32rem); line-height: 1.5; color: var(--ink); letter-spacing: -0.01em; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
-.policy h2 { font-size: 1.28rem; font-weight: 600; letter-spacing: -0.025em; margin-top: 2.2rem; }
-.policy p { color: var(--ink-2); margin-top: 0.8rem; max-width: 68ch; }
-.policy a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 3px; word-break: break-word; }
-.policy-footer-note { margin-top: 2.4rem !important; padding-top: 1.4rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.76rem; color: var(--mute) !important; }
-</style>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
+<link rel="stylesheet" href="assets/site.css" />
+<script src="assets/site.js" defer></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="inner">
-    <a href="index.html" class="logo">
-      <img src="logo-icon1.webp" alt="" class="logo-icon" width="200" height="134" fetchpriority="high" />
-      <span>REBEL DEV</span>
-    </a>
-    <a href="index.html" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Back to site
-    </a>
+<header class="navigation">
+  <div class="wrap nav-row">
+    <a href="index.html" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+    <a class="button ghost small" href="index.html">Back to site</a>
   </div>
 </header>
-
-<main class="portal-main">
-  <article class="policy-wrap">
+<main id="main">
+  <article class="policy-wrap wrap">
     <div class="policy-head">
       <span class="eyebrow">Legal</span>
       <h1>Privacy Policy</h1>
-      <p class="policy-meta">Last updated: September 2026</p>
+      <p class="policy-meta">Last updated December 2026</p>
     </div>
 
     <div class="policy">
@@ -159,7 +84,7 @@ input { font-family: inherit; color: inherit; }
       <p>You have the right to object at any time. Email <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a> and we will remove your data promptly.</p>
 
       <h2>Cookies</h2>
-      <p>We use Google Ads conversion tracking to measure how people find the site, and nothing else. On your first visit a banner asks whether you accept cookies for this. Tracking stays off until you click Accept, and if you decline no tracking cookies are set. Your choice is saved in your browser so we do not ask again. To change it, clear this site's data in your browser and the banner will reappear. No personal data is shared beyond what is necessary for ad measurement. You can also opt out of Google tracking at <a href="https://ads.google.com/settings" target="_blank" rel="noopener">ads.google.com/settings</a>.</p>
+      <p>We use Google Ads conversion tracking to measure how people find the site, and nothing else. On your first visit a banner asks whether you accept cookies for this. Tracking stays off until you click Accept, and if you decline no tracking cookies are set. Your choice is saved in your browser so we do not ask again. You can update your choice under Cookie settings at the bottom of the live site. No personal data is shared beyond what is necessary for ad measurement. You can also opt out of Google tracking at <a href="https://ads.google.com/settings" target="_blank" rel="noopener">ads.google.com/settings</a>.</p>
 
       <h2>Your rights</h2>
       <p>Under UK GDPR, you have the right to: request a copy of any data we hold about you, ask us to delete your data, and withdraw consent at any time. To exercise any of these rights, email <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>.</p>
@@ -170,48 +95,30 @@ input { font-family: inherit; color: inherit; }
       <p class="policy-footer-note">Rebel AI Ltd, registered in Scotland (SC839626).</p>
     </div>
   </article>
+
 </main>
 
-<footer class="site-footer">
-  <div class="inner">
-    <div class="legal">
-      <span>&copy; 2026 Rebel AI Ltd</span>
-      <span>Rebel Dev is a trading name of Rebel AI Ltd</span>
-      <a href="privacy.html">Privacy Policy</a>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a href="index.html#top" class="logo" aria-label="Rebel Dev home"><img src="logo-icon1.webp" width="200" height="134" alt="" />REBEL DEV</a>
+      <a href="mailto:contact@rebeldev.co.uk">contact@rebeldev.co.uk</a>
+      <a href="portal.html">Customer portal</a>
+      <a href="https://www.linkedin.com/company/rebeldev-uk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-    <a href="https://www.linkedin.com/company/rebeldev-uk" target="_blank" rel="noopener noreferrer" aria-label="Rebel Dev on LinkedIn" class="footer-social">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.27V1.72C24 .77 23.21 0 22.22 0z"/></svg>
-      <span>Follow us</span>
-    </a>
+    <div class="foot-low">
+      <span>© 2026 Rebel Dev is a trading name of Rebel AI Ltd (SC839626).</span>
+      <a href="privacy.html">Privacy policy</a>
+      <button type="button" id="cookieSettings" hidden>Cookie settings</button>
+    </div>
   </div>
 </footer>
-
-<!-- Cookie consent banner: shown until the visitor accepts or declines -->
-<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
-  <p>We use cookies to measure how people find the site. Nothing else. <a href="privacy.html">Privacy policy</a></p>
-  <div class="cookie-actions">
-    <button type="button" class="cookie-btn decline" id="cookieDecline">Decline</button>
-    <button type="button" class="cookie-btn accept" id="cookieAccept">Accept</button>
+<aside id="cookieBanner" class="cookie" aria-label="Cookie consent" hidden>
+  <p>Allow cookies to measure how people find us? <a href="privacy.html">Privacy policy</a></p>
+  <div>
+    <button type="button" class="button ghost" id="cookieDecline">Decline</button>
+    <button type="button" class="button primary" id="cookieAccept">Accept</button>
   </div>
-</div>
-<script>
-(function () {
-  var KEY = 'rd_cookie_consent';
-  var banner = document.getElementById('cookieBanner');
-  if (!banner) return;
-  var choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
-  if (choice === 'accepted' || choice === 'declined') return;
-  banner.hidden = false;
-  function decide(value) {
-    try { localStorage.setItem(KEY, value); } catch (e) {}
-    banner.hidden = true;
-    if (value === 'accepted' && window.rdLoadGoogleTag) window.rdLoadGoogleTag();
-  }
-  document.getElementById('cookieAccept').addEventListener('click', function () { decide('accepted'); });
-  document.getElementById('cookieDecline').addEventListener('click', function () { decide('declined'); });
-})();
-</script>
-
+</aside>
 </body>
 </html>
