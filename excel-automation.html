@@ -186,12 +186,14 @@
     <div class="wrap">
       <div>
         <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Excel help &amp; automation</span></nav>
-        <h1 id="service-title">Excel help <em>&amp; automation.</em></h1>
-        <p>Fix a formula that keeps breaking, combine exports or turn hours of copying and pasting into a weekly report you can refresh.</p>
+        <h1 id="service-title">Stop rebuilding <em>Friday’s report.</em></h1>
+        <p>We fix broken Excel formulas, tidy up spreadsheets and build reports you can refresh. A single fix starts at £39. A new workbook starts at £99.</p>
         <div class="actions">
           <a class="button primary" href="#contact" data-interest="Excel help">Get my free task review</a>
-          <a class="button ghost" download href="assets/weekly-orders.xlsx"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#download"></use></svg> Sample workbook</a>
+          <a class="example-link" href="#checks">Try the workbook <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#arrow-down"></use></svg></a>
         </div>
+        <small class="next-reply">Nathan will email you within one working day.</small>
+        <a class="result-link" href="assets/weekly-orders.xlsx" download><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#download"></use></svg> <span>Download the working Excel example (.xlsx)</span></a>
       </div>
       <div class="service-picture" aria-hidden="true">
         <div class="scene sales" aria-hidden="true">
@@ -208,25 +210,37 @@
   <section class="section example-guide" id="checks" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="guide-intro">
-        <span class="eyebrow">Try it in Excel</span>
-        <h2 id="guide-title">One export. A week of sales.</h2>
-        <p>Download the sample workbook and open the Report tab. The example week has 14 orders worth £8,420. Five are unpaid, leaving £2,528 to chase.</p>
-        <a href="assets/weekly-orders.xlsx" download>Download the weekly order report (.xlsx)</a>
+        <span class="eyebrow">Worked example · Excel</span>
+        <h2 id="guide-title">Who still owes you money?</h2>
+        <dl class="guide-example">
+          <div>
+            <dt>Before</dt>
+            <dd>Every Friday you filter an order export, add up sales and go back through it to spot unpaid invoices.</dd>
+          </div>
+          <div>
+            <dt>After</dt>
+            <dd>Open the sample workbook’s Report tab. It shows 14 orders worth £8,420 and flags five unpaid orders worth £2,528.</dd>
+          </div>
+        </dl>
+        <a href="assets/weekly-orders.xlsx" download>Download the sample workbook (.xlsx)</a>
       </div>
-      <ul class="guide-steps">
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>Change the week</h3><p>In cell C5 on Report, change 14 December 2026 to 7 December 2026. The daily sales and outstanding balances update together.</p></div>
-        </li>
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>Try a payment</h3><p>On Orders, change an unpaid order in that week to Paid. The balance drops while total sales stay the same.</p></div>
-        </li>
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>Use your own figures</h3><p>In a copy, clear B9 to E208 on Orders. Paste up to 200 rows of dates, order IDs, values and payment status. Check the flagged rows before relying on the totals.</p></div>
-        </li>
-      </ul>
+      <div>
+        <h3 class="guide-subtitle">Test the report with a different week.</h3>
+        <ul class="guide-steps">
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>Change the week</h4><p>In cell C5 on Report, change 14 December 2026 to 7 December 2026. The daily sales and outstanding balances update together.</p></div>
+          </li>
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>Try a payment</h4><p>On Orders, change an unpaid order in that week to Paid. The balance drops while total sales stay the same.</p></div>
+          </li>
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>Use your own figures</h4><p>In a copy, clear B9 to E208 on Orders. Paste up to 200 rows of dates, order IDs, values and payment status. Check the flagged rows before relying on the totals.</p></div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
   <section class="section faq" id="faq" aria-labelledby="faq-title">

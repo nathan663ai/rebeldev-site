@@ -187,11 +187,13 @@
       <div>
         <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Help with AI-built apps</span></nav>
         <h1 id="service-title">Finish your <em>AI-built app.</em></h1>
-        <p>Already built a first version of your app or website? We’ll review what works, fix what’s holding you up and help you get it ready for customers.</p>
+        <p>Got an app or website that works in a demo but struggles with real orders or bookings? We’ll check what you’ve built, keep what works and quote for the fixes.</p>
         <div class="actions">
           <a class="button primary" href="#contact" data-interest="Existing project">Get my free task review</a>
-          <a class="button ghost" href="#checks">See what to test</a>
+          <a class="example-link" href="#checks">See the checks <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#arrow-down"></use></svg></a>
         </div>
+        <small class="next-reply">Nathan will email you within one working day.</small>
+        <a class="result-link" href="/#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#code-xml"></use></svg> <span>See the system Nathan built for a UK logistics team</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#arrow-right"></use></svg></a>
       </div>
       <div class="service-picture" aria-hidden="true">
         <div class="scene booking" aria-hidden="true">
@@ -209,32 +211,44 @@
   <section class="section example-guide" id="checks" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="guide-intro">
-        <span class="eyebrow">Before you go live</span>
-        <h2 id="guide-title">Three checks for a booking app.</h2>
-        <p>A customer picks 11:30 on Wednesday and gets a confirmation. That proves one booking works. Try these cases with test accounts before opening your calendar to customers.</p>
-        <a href="#contact">Get my free task review</a>
+        <span class="eyebrow">Worked example · Booking app</span>
+        <h2 id="guide-title">One slot. Two customers.</h2>
+        <dl class="guide-example">
+          <div>
+            <dt>Before</dt>
+            <dd>Both customers pick Wednesday at 11:30. The prototype sends two confirmations for the same appointment.</dd>
+          </div>
+          <div>
+            <dt>After</dt>
+            <dd>Only the first booking goes through. The other customer sees the remaining times and can choose a different slot.</dd>
+          </div>
+        </dl>
+
       </div>
-      <ul class="guide-steps">
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>Two people choose the same time</h3><p>Try booking the same slot from two test accounts. Only one should get the booking. The other should see fresh availability.</p></div>
-        </li>
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>Someone changes their plans</h3><p>Move a booking to Friday. Check that the old slot reopens, both calendars update and the Wednesday reminder is cancelled.</p></div>
-        </li>
-        <li>
-          <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
-          <div><h3>A confirmation email fails</h3><p>Check that staff can find the original booking and resend the confirmation without creating a second appointment.</p></div>
-        </li>
-      </ul>
+      <div>
+        <h3 class="guide-subtitle">Three checks to try with test accounts.</h3>
+        <ul class="guide-steps">
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>Two people choose the same time</h4><p>Try booking the same slot from two test accounts. Check that the diary contains just one entry and only that customer gets a confirmation.</p></div>
+          </li>
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>Someone changes their plans</h4><p>Move a booking to Friday. Check that the old slot reopens, both calendars update and the Wednesday reminder is cancelled.</p></div>
+          </li>
+          <li>
+            <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#check"></use></svg></span>
+            <div><h4>A confirmation email fails</h4><p>Check that staff can find the original booking and resend the confirmation without creating a second appointment.</p></div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div>
         <span class="eyebrow">FAQs</span>
-        <h2 id="faq-title">Picking up your build.</h2>
+        <h2 id="faq-title">Can you use what I’ve built?</h2>
       </div>
       <div class="questions">
         <details>
