@@ -214,8 +214,12 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
   background: white; border: 1px solid #dedfe1; display: flex; flex-direction: column;
   border-radius: 1.5rem; padding: clamp(1.5rem, 2.35vw, 2.2rem); box-shadow: 0 6px 20px #16171a04;
 }
-.plan h3 { font-size: clamp(1.17rem, 1.52vw, 1.42rem) }
-.price { display: flex; align-items: baseline; gap: .4rem; margin: 1.65rem 0 .7rem; font-weight: 580 }
+.plan h3 { min-height: 1.85rem; font-size: clamp(1.17rem, 1.52vw, 1.42rem); display: flex; align-items: center; gap: .6rem; flex-wrap: wrap }
+.fee {
+  display: inline-block; color: var(--yellow); background: var(--black); border-radius: 2rem;
+  font-size: .82rem; font-weight: 680; letter-spacing: -.01em; line-height: 1.4; padding: .33rem .75rem; white-space: nowrap;
+}
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; margin: 1.65rem 0 .7rem; font-weight: 580 }
 .price strong { font-size: clamp(2.2rem, 3.38vw, 3.15rem); letter-spacing: -.055em; font-weight: 735; line-height: 1.12 }
 .plan p { min-height: 4.7em; letter-spacing: -.006em }
 .plan ul { padding-block: 1.33rem 1.84rem; margin: 1.35rem 0 auto; border-top: 1px solid var(--line) }
@@ -225,7 +229,7 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 .plan .ghost { color: var(--black); border-color: #b3b5bb }
 .plan .ghost:hover { border-color: var(--black); background: var(--paper) }
 .pilot { background: var(--yellow); border-color: var(--yellow); --muted: #332500; --line: #33250042 }
-.terms { text-align: center; margin-top: 1.65rem; font-size: .97rem }
+.terms { display: flex; gap: .65rem 1.7rem; flex-wrap: wrap; justify-content: center; text-align: center; margin-top: 1.65rem; font-size: .97rem }
 .terms a, .policy a, .fine a, #formError a, .cookie a, .text-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
 .terms a:hover, .policy a:hover { color: black }
 .faq .wrap { display: grid; grid-template-columns: .85fr 1.35fr; gap: 2rem }
@@ -399,7 +403,8 @@ dialog p { margin: .8rem 0 1.35rem }
   .showcase { gap: 2.6rem }
   .showroom { padding: 1.6rem }
   .plan { padding: 1.3rem }
-  .plan h3 { min-height: 2.5em }
+  .plan h3 { min-height: 1.8rem }
+  .fee { padding: .3rem .55rem; font-size: .76rem }
   .plan ul { font-size: .97rem }
   .plans { gap: .9rem }
   .contact .split { grid-template-columns: .88fr 1.12fr }
@@ -414,9 +419,10 @@ dialog p { margin: .8rem 0 1.35rem }
   .steps { gap: 1rem }
   .steps p { padding-right: 0; font-size: 1rem }
   .plans { grid-template-columns: 1fr; gap: 1.25rem }
+  .plan.pilot { order: -1 }
   .plan { display: grid; grid-template-columns: .95fr 1fr; gap: 0 2rem; padding: 1.65rem }
   .plan h3, .plan p { min-height: auto }
-  .plan h3 { font-size: 1.38rem }
+  .plan h3 { font-size: 1.32rem }
   .plan ul { grid-column: 2; grid-row: 1 / 4; border: 0; padding: 0; margin: auto 0 }
   .plan .button { grid-column: 1/-1; margin-top: 1.5rem }
   .price { margin-top: 1rem; grid-column: 1 }
@@ -444,7 +450,8 @@ dialog p { margin: .8rem 0 1.35rem }
   .steps li > div { grid-row: span 2; height: 3rem; width: 3rem; font-size: 1.08rem; margin: 0 }
   .steps li::after { display: none }
   .steps p { margin: 0; max-width: none }
-  .plan { display: flex; padding: 1.55rem }
+  .plan { display: flex; padding: 1.4rem }
+  .plan h3 { font-size: 1.22rem }
   .plan ul { border-top: 1px solid var(--line); margin-top: 1.15rem; padding-top: 1.15rem; font-size: 1rem }
   .plan .button { margin-top: .6rem }
   .price strong { font-size: 2.5rem }

@@ -212,16 +212,20 @@ function setupContact() {
   const failure = form.querySelector('#formError');
   const success = document.querySelector('#success');
   const defaultPlaceholder = message.placeholder;
-  const update = () => {
-    const sheet = project.value === 'Spreadsheet fix (£249)';
-    const call = project.value === 'Free 20-minute call';
-    submit.textContent = call ? 'Request a free call' : project.value === 'Free task review' ? 'Get my free review' : 'Send enquiry';
-    if (sheet) {
-      message.placeholder = 'What do you do by hand in Excel? A brief description is enough. Please leave out any customer data.';
-      return;
-    }
-    message.placeholder = call ? 'What would you like to discuss? Let me know a good time to call.' : defaultPlaceholder;
+  const suggestions = {
+    'Free 20-minute call': 'What would you like to discuss? Let me know a good time to call.',
+    'Excel help': 'What do you want the spreadsheet to do? A short description is enough. Please leave out customer data.',
+    'Monthly build': 'For example, we’d like a dashboard that shows sales and unpaid invoices from our weekly Excel export.',
+    'One-off build': 'What would you like us to build? Tell us who will use it and what they need to do.'
   };
+  function update() {
+    const interest = project.value;
+    message.placeholder = suggestions[interest] || defaultPlaceholder;
+    if (interest === 'Free 20-minute call') submit.textContent = 'Request a free call';
+    else if (interest === 'Free task review') submit.textContent = 'Get my free review';
+    else if (suggestions[interest]) submit.textContent = 'Request a quote';
+    else submit.textContent = 'Send enquiry';
+  }
   project.addEventListener('change', update);
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
     link.addEventListener('click', () => {
