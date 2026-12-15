@@ -105,13 +105,14 @@ function setupTimeEstimate() {
   }
   function choose() {
     const defaults = task.selectedOptions[0].dataset;
+    document.getElementById('own-task').hidden = task.value !== 'other';
     document.getElementById('example-unit').textContent = defaults.unit;
     document.getElementById('report-file').hidden = task.value !== 'reports';
     const values = drafts.get(task.value) || [defaults.now, defaults.after, defaults.count];
     fields.forEach((field, index) => { field.value = values[index]; });
     calculate();
   }
-  for (const link of document.querySelectorAll('.work[data-task]')) {
+  for (const link of document.querySelectorAll('a[href="#time"][data-task]')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       task.value = link.dataset.task;
@@ -187,14 +188,16 @@ function setupContact() {
     'Excel help': 'What do you want the spreadsheet to do? A short description is enough. Please leave out customer data.',
     'Monthly build': 'For example, we’d like a dashboard that shows sales and unpaid invoices from our weekly Excel export.',
     'One-off build': 'What do you need us to build or fix? For example, a booking website or an Excel tracker.',
-    'Custom project': 'Which parts of your process need to work together? A brief description is enough.'
+    'Custom project': 'What would you like to happen automatically? Tell us how things work today and what you’d like to change.',
+    'Existing project': 'What have you built so far? Tell us what works and where you need help. Please leave out passwords and private data.',
+    'Ongoing support': 'Which software or spreadsheets do you use? Tell us what you’d like us to look after.'
   };
   function update() {
     const interest = project.value;
     message.placeholder = !note.hidden ? 'How do you handle this today and which step takes the most time?' : suggestions[interest] || defaultPlaceholder;
     if (interest === 'Free 20-minute call') submit.textContent = 'Request a free call';
     else if (interest === 'Free task review') submit.textContent = 'Get my free review';
-    else if (suggestions[interest]) submit.textContent = 'Request a quote';
+    else if (['Excel help', 'Custom project', 'Monthly build', 'One-off build'].includes(interest)) submit.textContent = 'Request a quote';
     else submit.textContent = 'Send enquiry';
   }
   project.addEventListener('change', update);
@@ -202,8 +205,11 @@ function setupContact() {
     link.addEventListener('click', () => {
       if (link.dataset.interest) {
         project.value = link.dataset.interest;
-        // Carry just the topic into the form. Estimates are never submitted.
-        useExample(link.id === 'discuss-task' && task.value !== 'other' ? task.selectedOptions[0].textContent : '');
+        // Show the chosen topic for review before submitting. Keep timings local.
+        const topic = task.value === 'other'
+          ? document.getElementById('task-description').value.trim()
+          : task.selectedOptions[0].textContent;
+        useExample(link.id === 'discuss-task' ? topic : '');
       }
       update();
     });
@@ -230,6 +236,7 @@ function setupContact() {
       update();
     }
     form.reset();
+    document.getElementById('task-description').value = '';
     useExample();
     update();
     if (success.showModal) success.showModal();
@@ -256,8 +263,11 @@ if (document.querySelector('#contactForm')) {
     const section = document.getElementById(location.hash.slice(1));
     if (section?.matches('details')) section.open = true;
   };
-  document.querySelectorAll('a.terms, a[href="#process"]').forEach(link => {
-    link.addEventListener('click', () => document.getElementById(link.hash.slice(1)).open = true);
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target?.matches('details')) {
+      link.addEventListener('click', () => { target.open = true; });
+    }
   });
   openTerms();
   window.addEventListener('hashchange', openTerms);
