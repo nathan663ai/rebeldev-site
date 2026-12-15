@@ -116,7 +116,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css?v=9" />
+<link rel="stylesheet" href="assets/site.css?v=10" />
 <script src="assets/site.js?v=8" defer></script>
 </head>
 <body id="top">
@@ -163,15 +163,19 @@
       <div class="order-demo" role="img" aria-label="Example automation. An email ordering 12 office chairs becomes a £240 invoice draft, ready for you to check.">
         <div class="order-stage" aria-hidden="true">
           <svg class="order-wire" viewBox="0 0 560 416" fill="none" stroke="currentColor" stroke-width="3">
-            <path d="M78 96 V278 Q78 302 102 302 H202" opacity=".4" stroke-dasharray="6 7"/>
-            <path class="transfer" d="M78 96 V278 Q78 302 102 302 H202" pathLength="100" stroke-linecap="round"/>
-            <path d="m118 294 8 8-8 8" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M66 111 V189 M66 333 V344 Q66 365 87 365 H145" opacity=".4" stroke-dasharray="6 7"/>
+            <path class="transfer" d="M66 111 V189 M66 333 V344 Q66 365 87 365 H145" pathLength="100" stroke-linecap="round"/>
+            <path d="m58 181 8 8 8-8 M137 357l8 8-8 8" stroke-linejoin="round" stroke-linecap="round"/>
           </svg>
           <div class="order-email">
             <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#mail"></use></svg> <b>New order</b> <span>09:12</span></div>
             <div>Can we get <mark>12 office chairs</mark>, please?</div>
           </div>
-          <div class="order-engine"><img src="logo-icon1.webp" width="200" height="134" alt="" /></div>
+          <div class="order-engine">
+            <img src="assets/hello-480.webp" width="480" height="320" alt=""
+                 srcset="assets/hello-240.webp 240w, assets/hello-480.webp 480w"
+                 sizes="(max-width: 46rem) min(32vw, 154px), min(15vw, 198px)" />
+          </div>
           <div class="order-invoice">
             <div class="doc-top"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=7#receipt-pound-sterling"></use></svg> Invoice #1042 <span>Draft</span></div>
             <div class="doc-line"><span>Item</span><span>Qty</span><span>Amount</span></div>
@@ -491,8 +495,13 @@
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap split">
       <div class="contact-copy" id="founder">
-        <span id="describe" class="eyebrow">Free task review</span>
-        <h2 id="contact-title">What’s slowing <em>you down?</em></h2>
+        <div class="review-intro">
+          <span id="describe" class="eyebrow">Free task review</span>
+          <h2 id="contact-title">What’s slowing <em>you down?</em></h2>
+          <img class="post-mascot" src="assets/contact-600.webp" width="600" height="400" loading="lazy" alt=""
+               srcset="assets/contact-300.webp 300w, assets/contact-600.webp 600w"
+               sizes="(max-width: 46rem) min(40vw, 220px), min(21vw, 255px)" />
+        </div>
         <ol class="next-steps">
           <li><strong>Describe the task.</strong> What do you keep repeating, or what do you wish you could do in one click?</li>
           <li><strong>Nathan replies within one working day.</strong> You’ll get a suggestion or a couple of questions by email.</li>
