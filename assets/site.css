@@ -170,44 +170,91 @@ p { color: var(--muted); text-wrap: pretty }
   .service-choices strong { font-size: clamp(.92rem, 3.8vw, 1rem) }
 }
 
-/* The character sits in the same space as the headline. */
+/* Order to invoice. The example is readable even when motion is off. */
 .hero { position: relative; overflow: clip; isolation: isolate }
 .hero-grid {
-  min-height: clamp(31rem, 40.5vw, 37rem); display: grid; align-items: center;
-  position: relative; padding-block: 4rem;
+  display: grid; grid-template-columns: 1.04fr 1fr; gap: 2.6%; align-items: center;
+  position: relative; padding-block: clamp(3.1rem, 4.75vw, 4.65rem);
 }
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -2;
-  background: radial-gradient(ellipse 40% 64% at 76% 62%, #38230960, transparent),
+  background: radial-gradient(ellipse 33% 69% at 76% 49%, #de961530, transparent),
               radial-gradient(ellipse 43% 65% at 21% 73%, #1c1c2140, transparent);
 }
 .hero::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  background-image: radial-gradient(#ffffff29 .75px, transparent 1.1px);
+  background-image: radial-gradient(#ffffff43 .8px, transparent 1.1px);
   background-size: 21px 21px;
   mask-image: radial-gradient(ellipse 35% 70% at 77% 44%, #0009 18%, transparent);
 }
-.hero-copy { position: relative; z-index: 1; width: 53%; padding-bottom: .6rem }
+.hero-copy { position: relative; z-index: 1; min-width: 0 }
 .hero-copy .eyebrow { margin-bottom: 1.35rem; letter-spacing: .135em; font-size: .855rem }
 .hero-copy .eyebrow .icon { width: 1.55rem; height: 1.55rem; stroke-width: 2.25 }
-h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 1.035; letter-spacing: -.068em }
+h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1.035; letter-spacing: -.068em }
 .hero h1 { margin-left: -.047em; white-space: nowrap }
-.hero p { margin-top: 1.58rem; max-width: 24em; font-size: clamp(1.1rem, 1.55vw, 1.34rem); line-height: 1.53; letter-spacing: -.018em; color: #c0c1c6 }
-.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.15rem }
-.hero-art { position: absolute; right: -6.2%; width: 57.8%; top: 50%; transform: translateY(-47%); pointer-events: none }
-.hero-art img {
-  width: 100%;
-  mask-image: radial-gradient(ellipse 69% 62% at 54% 55%, black 84%, transparent 100%),
-              linear-gradient(to right,transparent, black 4%, black 93%,transparent 100%),
-              linear-gradient(transparent, black 2.4%, black 86%, transparent 100%);
-  mask-composite: intersect;
+.hero p { margin-top: 1.3rem; max-width: 25em; font-size: clamp(1.1rem, 1.55vw, 1.34rem); line-height: 1.53; letter-spacing: -.018em; color: #c0c1c6 }
+.actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.8rem }
+.next-reply { display: block; font-size: .94rem; line-height: 1.45; color: var(--muted); margin-top: .82rem }
+.time-output .next-reply { color: #473400; font-size: .89rem; font-weight: 540; max-width: 23rem }
+.result-link {
+  display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.75rem; padding-top: 1.35rem;
+  border-top: 1px solid #ffffff25; font-size: 1rem; font-weight: 520; line-height: 1.45; color: #dddde0;
 }
-.wave { position: absolute; width: 7%; top: 6.4%; right: 9.4%; color: var(--yellow); transform: rotate(5deg) }
-@media (prefers-reduced-motion:no-preference) {
-  .wave path { transform-box: fill-box; transform-origin: bottom left; animation: hello .55s ease-out .25s backwards }
-  .wave path:nth-child(2) { animation-delay: .34s }
-  .wave path:nth-child(3) { animation-delay: .43s }
-  @keyframes hello { 0% { transform: scale(0) } 70% { transform: scale(1.17) } }
+.result-link strong { color: var(--yellow); white-space: nowrap }
+.result-link .icon:first-child { color: var(--yellow); width: 1.5em; height: 1.5em }
+.result-link .icon:last-child { width: 1.15em; transition: transform .22s }
+.result-link:hover .icon:last-child { transform: translateX(.23rem) }
+.result-link:hover span { text-decoration: underline; text-underline-offset: .26rem }
+.order-demo { container-type: inline-size; position: relative }
+.order-stage { position: relative; aspect-ratio: 560/416; font-size: 2.857cqi; color: #101114; line-height: 1.3; letter-spacing: -.027em }
+.order-wire { position: absolute; inset: 0; width: 100%; color: var(--yellow) }
+.transfer { stroke-dasharray: 12 100; stroke-dashoffset: -37 }
+.order-email, .order-invoice, .order-engine {
+  position: absolute; border-radius: 1.26em; background: #fff; border: 1px solid #fff;
+  box-shadow: 0 .33em .62em #0003, 0 1.6em 3.2em #0004, inset 0 -.15em .14em #0000000b;
+}
+.order-email { top: 3%; left: 2%; width: 73%; padding: 1.18em 1.55em 1.38em; transform: rotate(-2.5deg) }
+.order-email div:first-child, .doc-top, .doc-check { display: flex; align-items: center; gap: .62em }
+.order-email div:first-child { font-size: 1.31em; letter-spacing: -.032em }
+.order-email .icon, .doc-top .icon { background: #ffe89a; padding: .41em; border-radius: .55em; width: 2.04em; height: 2.04em }
+.order-email span { font-size: .76em; margin-left: auto; color: #595d67; letter-spacing: .01em }
+.order-email div + div { font-size: 1.24em; margin-top: .72em; letter-spacing: -.025em }
+.order-email mark { background: linear-gradient(transparent 8%, #ffe27d 8% 98%, transparent 98%) no-repeat; color: inherit; font-weight: 700 }
+.order-engine {
+  top: 51%; left: 14%; transform: translate(-50%,-50%); width: 13.7%; aspect-ratio: 1;
+  display: grid; place-content: center; background: linear-gradient(135deg,#333335,#101115 78%);
+  border-color: #ffda70a0; box-shadow: 0 0 0 .36em #ffca2812, 0 0 2.3em #ffbd1645, 0 .5em .76em #0004;
+}
+.order-engine img { width: 63%; margin: auto }
+.order-invoice {
+  top: 41%; right: 2%; width: 73%; padding: 1.52em 1.6em 1.35em; transform: rotate(1.65deg);
+  box-shadow: 0 .16em 0 #e4e4e6,0 .42em 0 -.18em white, 0 .7em 0 -.32em #d3d3d3,0 1.85em 3.25em #0005;
+}
+.doc-top { font-size: 1.46em; font-weight: 760; letter-spacing: -.04em }
+.doc-top .icon { color: #fff; background: #17181b; width: 1.84em; height: 1.84em }
+.doc-top span { font-size: .72em; margin-left: auto; color: #453407; background: #ffe796; padding: .28em .8em; border-radius: 1em; letter-spacing: -.01em }
+.doc-line { display: grid; grid-template-columns: 1.64fr .55fr 1fr; font-size: 1.22em; margin-top: .53em }
+.doc-line > :last-child { text-align: right }
+.doc-line b { font-weight: 660 }
+.doc-top + .doc-line { margin-top: 1.3em; padding-top: 1em; border-top: 1px solid #d7d9dc; font-size: 1em; color: #545760; font-weight: 550 }
+.doc-check { color: #126348; margin-top: 1.12em; font-size: 1.08em; letter-spacing: -.015em; font-weight: 690; gap: .45em }
+.doc-check .icon { stroke-width: 2.35 }
+@media (prefers-reduced-motion: no-preference) {
+  .order-email mark { animation: highlight .55s .32s ease-in-out backwards }
+  .transfer { animation: flow 1.1s .78s ease-in-out both }
+  .order-invoice { animation: prepared .68s 1.35s cubic-bezier(.16,.82,.29,1) backwards }
+  .doc-check { animation: prepared .38s 1.79s ease-out backwards }
+  @keyframes highlight { from { background-size: 0 100% } to { background-size: 100% 100% } }
+  @keyframes flow { from { stroke-dashoffset: 12 } to { stroke-dashoffset: -100 } }
+  @keyframes prepared { from { opacity: .25; translate: 0 .85em } }
+  @supports (animation-timeline: view()) {
+    :is(.case-photo, .time-box, .work .scene, .guide-example, .journey li) {
+      animation: enter-section linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    @keyframes enter-section { from { opacity: .78; translate: 0 .8rem } }
+  }
 }
 .assurances { background: #111216; border-block: 1px solid #ffffff15 }
 .assurances ul { display: grid; grid-template-columns: repeat(4,1fr); padding-block: 2.06rem; max-width: 73rem }
@@ -394,7 +441,17 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 .example-note button { display: grid; place-items: center; padding: .45rem; flex: none }
 .example-note .icon { width: 1rem; height: 1rem }
 
-/* In-house example */
+/* Founder and in-house example */
+.founder-strip {
+  display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.25rem,4.2vw,4rem); padding-top: clamp(2.25rem,4.2vw,4rem); border-top: 1px solid var(--line);
+}
+.portrait {
+  display: grid; place-items: center; flex: none; width: 6rem; aspect-ratio: 1; background: var(--yellow); color: var(--black);
+  border-radius: 50%; font-size: 2.15rem; font-weight: 820; letter-spacing: -.075em; object-fit: cover;
+}
+.founder-strip p { margin-top: .65rem; max-width: 43em; font-size: 1.04rem }
+.founder-strip .button { flex: none; margin-left: auto }
 .case-photo { width: 100%; object-fit: cover; height: 100%; border-radius: 1.6rem; min-height: 20rem; max-height: 34rem }
 .split p:not(.fine, .private-note, #formError), .portal p { margin-block: 1.5rem 1.85rem; font-size: clamp(1.06rem, 1.38vw, 1.2rem); letter-spacing: -.012em; line-height: 1.6 }
 .case .split p:not(.fine) { margin: 1.3rem 0 1.55rem }
@@ -544,9 +601,7 @@ dialog p { margin: .8rem 0 1.35rem }
 }
 @media (max-width: 65rem) {
   .wrap { width: 90% }
-  .hero-copy { width: 51% }
-  .hero-art { width: 57%; right: -6% }
-  .hero p { max-width: 90% }
+  .hero p { max-width: 97% }
   .actions { gap: .7rem }
   .actions .button { padding-inline: 1.23rem }
   .split { gap: 3rem }
@@ -566,8 +621,7 @@ dialog p { margin: .8rem 0 1.35rem }
 }
 @media (max-width: 56rem) {
   .hero-grid { min-height: 28rem; padding-block: 3.5rem }
-  .hero-copy { width: 54% }
-  .hero h1 { font-size: 6.45vw }
+  .hero h1 { font-size: 6.25vw }
   .hero p { font-size: 1.05rem; margin-top: 1.2rem }
   .actions .button { font-size: .93rem; min-height: 3.1rem; padding-inline: 1rem; gap: .42rem }
   .assurances li { text-align: center; flex-direction: column; padding-block: .15rem }
@@ -578,18 +632,17 @@ dialog p { margin: .8rem 0 1.35rem }
   .wrap { width: calc(100% - 2.75rem); max-width: 35rem }
   .section { padding-block: 3.6rem }
   .split { grid-template-columns: 1fr; gap: 2rem }
-  .hero-grid { grid-template-columns: 100%; min-height: 0; padding-block: 2.7rem 0; gap: 2.05rem }
-  .hero-copy { width: 100%; text-align: center; padding: 0 }
+  .hero-grid { grid-template-columns: 100%; min-height: 0; padding-block: 2.15rem 2.1rem; gap: 1.9rem }
+  .hero-copy { text-align: center }
   .hero-copy .eyebrow { justify-content: center; font-size: .74rem; margin-bottom: 1rem; gap: .48rem; letter-spacing: .12em }
   .hero-copy .eyebrow .icon { width: 1.34rem; height: 1.34rem }
   .hero h1 { font-size: min(12.16vw, 4.25rem); margin-left: 0; line-height: 1.045 }
-  .hero p { font-size: 1.06rem; line-height: 1.48; max-width: 23em; margin: 1.12rem auto 0; text-wrap: balance }
+  .hero p { font-size: 1.05rem; line-height: 1.48; max-width: 24em; margin: 1.12rem auto 0; text-wrap: balance }
   .actions { margin-top: 1.5rem; gap: .68rem; justify-content: center; flex-wrap: nowrap }
   .actions .button { padding-inline: .97rem; font-size: .9rem; min-height: 3.03rem }
   .actions .button .icon { width: 1.14rem; height: 1.14rem }
-  .hero-art { position: relative; width: 112%; margin: 0 0 -.3rem -6%; right: auto; top: auto; transform: none }
+  .hero::before { background: radial-gradient(ellipse 70% 40% at 50% 77%,#efa40036,transparent) }
   .hero::after { mask-image: radial-gradient(ellipse 70% 40% at 50% 80%, #0008, transparent) }
-  .hero-art img { mask-image: radial-gradient(ellipse 71% 63% at 54% 55%, black 82%, transparent 100%), linear-gradient(to right,transparent, black 3%, black 94%, transparent), linear-gradient(transparent, black 2%, black 90%,transparent) }
   .assurances ul { grid-template-columns: repeat(2,1fr); padding-block: 1.4rem; row-gap: 1.4rem }
   .assurances li { flex-direction: row; justify-content: flex-start; font-size: .91rem; padding-left: 4%; text-align: left; gap: .52rem }
   .assurances li:nth-child(2) { grid-column: 1; grid-row: 2 }
@@ -612,7 +665,7 @@ dialog p { margin: .8rem 0 1.35rem }
 @media (max-width: 22rem) {
   .actions .icon, .nav-row .small .icon { display: none }
   .logo { font-size: 1.02rem }
-  .hero-grid { padding-top: 2.25rem }
+  .hero-grid { padding-top: 1.9rem }
   .hero-copy .eyebrow { font-size: .7rem; letter-spacing: .075em; gap: .3rem }
   .hero .actions .button { padding-inline: .42rem; font-size: .875rem }
   .assurances li { font-size: .8rem; gap: .35rem }
@@ -863,4 +916,32 @@ dialog p { margin: .8rem 0 1.35rem }
   .service-hero .actions { display: grid; grid-template-columns: 1fr }
   .service-hero .actions .button .icon { display: block }
   .service-hero h1 { font-size: 9.75vw }
+}
+
+@media (min-width:46.01rem) and (max-width:65rem) {
+  .hero .actions { gap: .48rem; flex-wrap: wrap }
+  .hero .button { font-size: .86rem; padding-inline: .62rem }
+  .hero .next-reply, .hero .result-link { font-size: .89rem }
+}
+@media (max-width:56rem) {
+  .founder-strip { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start }
+  .founder-strip .button { margin: 0; grid-column: 2; justify-self: start }
+  .portrait { width: 4.5rem; font-size: 1.8rem }
+}
+@media (max-width:46rem) {
+  .hero .actions { margin-top: 1.3rem; gap: .6rem }
+  .hero .button { padding-inline: .83rem }
+  .hero .next-reply { font-size: .89rem; margin-top: .72rem }
+  .hero .result-link { margin-top: 1.15rem; padding-top: 1rem; font-size: .93rem; text-align: left; max-width: 23rem; gap: .8rem }
+  .order-demo { width: min(100%, 28rem); justify-self: center }
+  .founder-strip { display: block }
+  .founder-strip h3 { min-height: 3.4rem; display: flex; align-items: center; font-size: 1.24rem }
+  .portrait { float: left; width: 3.4rem; margin-right: 1rem; font-size: 1.38rem }
+  .founder-strip p { clear: left; margin: 1.15rem 0 1.3rem; font-size: 1rem }
+}
+@media (max-width:25rem) {
+  .hero .button { padding-inline: .7rem; font-size: .875rem }
+}
+@media (max-width:22rem) {
+  .hero .actions { flex-wrap: wrap }
 }
