@@ -36,7 +36,7 @@ button, input, select, textarea { color: inherit; font: inherit }
 button { background: none }
 img { display: block; max-width: 100%; height: auto }
 em { color: var(--yellow); font-style: normal }
-:focus-visible { outline: 3px solid #599ffe; outline-offset: 4px }
+:focus-visible { outline: 3px solid #4789ed; outline-offset: 3px; box-shadow: 0 0 0 3px #0b0c0f }
 ::selection { background: #ffd554; color: #101114 }
 .icon { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
@@ -396,7 +396,7 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 
 /* In-house example */
 .case-photo { width: 100%; object-fit: cover; height: 100%; border-radius: 1.6rem; min-height: 20rem; max-height: 34rem }
-.split p:not(.fine, #formError), .portal p { margin-block: 1.5rem 1.85rem; font-size: clamp(1.06rem, 1.38vw, 1.2rem); letter-spacing: -.012em; line-height: 1.6 }
+.split p:not(.fine, .private-note, #formError), .portal p { margin-block: 1.5rem 1.85rem; font-size: clamp(1.06rem, 1.38vw, 1.2rem); letter-spacing: -.012em; line-height: 1.6 }
 .case .split p:not(.fine) { margin: 1.3rem 0 1.55rem }
 .job-flow, .job-flow li { display: flex; align-items: center; gap: clamp(.48rem, .9vw, .94rem) }
 .job-flow li { font-size: clamp(1.04rem,1.28vw,1.22rem); font-weight: 650; gap: .5rem; letter-spacing: -.02em }
@@ -458,18 +458,25 @@ h1 { font-size: clamp(3.52rem, 6.24vw, 5.48rem); font-weight: 740; line-height: 
 /* Enquiries and confirmation */
 .contact .split { grid-template-columns: .98fr 1.02fr; align-items: start }
 .contact-copy h2 { max-width: 10em }
-.contact-copy p { max-width: 25em }
+.next-steps { counter-reset: step; margin-block: 2.2rem; display: grid; gap: 1.6rem }
+.next-steps li { counter-increment: step; color: var(--muted); position: relative; padding-left: 3.6rem; max-width: 28rem }
+.next-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -.1rem;
+  width: 2.38rem; aspect-ratio: 1; display: grid; place-items: center;
+  color: var(--yellow); background: #ffca2812; border: 1px solid #ffca2845; border-radius: 50%;
+  font-size: 1rem; font-weight: 750;
+}
+.next-steps strong { display: block; font-size: 1.09rem; letter-spacing: -.02em; color: white; margin-bottom: .18rem }
 .address { display: inline-flex; gap: .65rem; align-items: center; font-size: 1.075rem; font-weight: 590 }
 .address .icon { color: var(--yellow) }
-.contact-copy img, .portal img { mix-blend-mode: screen }
-.contact-copy img { width: min(95%,28rem); margin-top: 1.85rem; margin-left: -12% }
+.portal img { mix-blend-mode: screen }
 #contactForm, dialog { color: var(--text); background: var(--panel); border-radius: 1.5rem; padding: clamp(1.5rem, 3vw, 2.75rem); border: 1px solid var(--line) }
 #contactForm { display: grid; gap: 1.19rem }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
 label, legend { font-size: .96rem; font-weight: 560; display: block; min-width: 0 }
 label span { font-weight: 400; color: var(--muted); font-size: .87rem }
 input, select, textarea {
-  display: block; width: 100%; min-width: 0; height: 3.18rem; line-height: 1.5; border: 1px solid #404147;
+  display: block; width: 100%; min-width: 0; height: 3.18rem; line-height: 1.5; border: 1px solid #707279;
   background-color: #0e0f12; border-radius: .75rem; padding: .72rem .95rem; font-size: 1rem; font-weight: 440; margin-top: .43rem;
 }
 input, select, textarea { accent-color: var(--yellow) }
@@ -479,8 +486,10 @@ select {
   background-position: right .95rem center; background-size: 1.2rem; background-repeat: no-repeat;
 }
 textarea { resize: vertical; min-height: 7.7rem; height: auto }
-textarea::placeholder { color: #97989f }
+textarea::placeholder { color: #aeb0b7 }
 #contactForm .button { margin-top: .4rem }
+.private-note { font-size: .88rem; margin-top: -.65rem }
+#contactForm .reply { color: #eeeff0; margin-bottom: -.5rem }
 .fine { text-align: center; font-size: .88rem; margin-top: -.26rem }
 #formError { color: #ffc3c3 }
 html:has(dialog[open]) { overflow: hidden }
@@ -500,12 +509,12 @@ dialog p { margin: .8rem 0 1.35rem }
 .foot-top .logo, .foot-low span { margin-right: auto }
 .foot-low { border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted) }
 .cookie {
-  position: fixed; z-index: 12; right: 1.3rem; bottom: 1.3rem; width: min(23rem,90%); color: white; background: #1e1f23;
+  position: fixed; z-index: 12; left: 1.3rem; bottom: 1.3rem; width: min(23rem,90%); color: white; background: #1e1f23;
   border: 1px solid #404146; border-radius: 1rem; box-shadow: 0 10px 30px #0005; padding: 1rem 1.2rem;
 }
 .cookie p { font-size: .95rem; color: #eee; margin-bottom: .8rem }
 .cookie > div { display: flex; gap: .8rem }
-.cookie .button { padding: .55rem; flex: 1; min-height: 2.68rem; font-size: .92rem }
+.cookie .button { padding: .55rem; flex: 1; min-height: 2.75rem; font-size: .92rem }
 .cookie .button.ghost { border-color: #96989c }
 .policy-wrap { max-width: 47rem; margin-block: 4.5rem 6rem; overflow-wrap: anywhere }
 .policy-meta { margin-top: 1rem }
@@ -734,22 +743,24 @@ dialog p { margin: .8rem 0 1.35rem }
 }
 @media (max-width: 56rem) {
   .faq .wrap { grid-template-columns: 1fr }
-  .contact .split { gap: 1.75rem; grid-template-columns: .85fr 1.15fr }
+  .contact .split { gap: 1.75rem; grid-template-columns: .85fr minmax(0,1.15fr) }
+  #contactForm .fields { grid-template-columns: 1fr }
   #contactForm { padding: 1.35rem }
   .foot-top { gap: 1.2rem; font-size: .92rem }
 }
 @media (max-width: 46rem) {
   .contact .split, .portal { display: block }
-  .split p:not(.fine, #formError), .portal p { margin-block: 1.05rem 1.3rem }
+  .split p:not(.fine, .private-note, #formError), .portal p { margin-block: 1.05rem 1.3rem }
   .faq .wrap { gap: 1.6rem }
   .questions summary { padding-block: 1.18rem }
-  .contact-copy { position: relative; margin-bottom: 2rem }
-  .contact-copy img { width: 42%; position: absolute; right: -4%; top: -.15rem; margin: 0; pointer-events: none }
-  .contact-copy h2 { font-size: min(7.5vw, 2.5rem); max-width: 74%; text-wrap: auto }
-  .contact-copy p { max-width: none; margin-top: 1.35rem }
-  .contact-copy h2 em { display: block }
+
+  .contact-copy h2 { font-size: min(7.5vw, 2.5rem); max-width: none; text-wrap: balance }
+  .next-steps { gap: .92rem; margin-block: 1.4rem 1rem }
+  .next-steps li { font-size: .945rem; padding-left: 2.55rem; line-height: 1.45; max-width: 34rem }
+  .next-steps li::before { width: 1.76rem; font-size: .9rem }
+  .next-steps strong { display: inline; font-size: 1em }
+  .contact-copy { margin-bottom: 1.2rem }
   .contact-copy { background-color: var(--black); isolation: isolate }
-  .contact-copy img { top: 0; right: -3.7%; mask-image: radial-gradient(ellipse 50% 62%, #000 79%, transparent 100%) }
   .contact { background-color: var(--black); overflow: clip }
   #contactForm { padding: 1.35rem; border-radius: 1.15rem; gap: 1rem }
   #contactForm .fields { grid-template-columns: 1fr }
@@ -758,13 +769,22 @@ dialog p { margin: .8rem 0 1.35rem }
   .foot-top, .foot-low { gap: .85rem 1.5rem; padding-block: 1.65rem }
   .foot-top .logo, .foot-top a[href^="mailto"], .foot-low span { flex-basis: 100% }
   .foot-top .logo { margin-bottom: .55rem }
-  .cookie { right: 50%; bottom: 1rem; transform: translateX(50%) }
+  .cookie {
+    left: .65rem; bottom: calc(.65rem + env(safe-area-inset-bottom));
+    width: min(24rem, 100% - 5.75rem); padding: .8rem; border-radius: .85rem;
+  }
+  .cookie p { font-size: .875rem; line-height: 1.4; margin-bottom: .6rem }
+  .nav-row .small.talk { font-size: .86rem; min-height: 2.75rem; padding-inline: .85rem }
+  .nav-row { gap: .5rem }
   dialog { padding: 1.4rem }
   dialog form { right: .45rem; top: .45rem }
   .policy-wrap { margin-block: 3rem }
 }
 @media (max-width: 24rem) {
   .address { font-size: 1rem }
+  .nav-row .logo { font-size: 1rem; gap: .25rem }
+  .nav-row .logo img { width: 2rem }
+  .nav-row .small.talk { font-size: .8125rem; padding-inline: .6rem }
   dialog { padding-inline: 1.05rem }
 }
 @media (prefers-reduced-motion: reduce) {

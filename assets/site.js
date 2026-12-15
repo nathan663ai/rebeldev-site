@@ -106,7 +106,7 @@ function setupTimeEstimate() {
     drafts.set(task.value, fields.map(field => field.value));
     let result, summary;
     if (valid.includes(false) || !Number.isSafeInteger(Math.round(minutes * 48))) {
-      result = '—';
+      result = 'Check inputs';
       summary = 'Use zero or more minutes and a whole number of times per week.';
     } else if (minutes <= 0) {
       result = '0 min';
@@ -216,10 +216,7 @@ function setupContact() {
   function update() {
     const interest = project.value;
     message.placeholder = !note.hidden ? 'How do you handle this today and which step takes the most time?' : suggestions[interest] || defaultPlaceholder;
-    if (interest === 'Free 20-minute call') submit.textContent = 'Request a free call';
-    else if (interest === 'Free task review') submit.textContent = 'Get my free review';
-    else if (['Excel help', 'Custom project', 'Monthly build', 'One-off build'].includes(interest)) submit.textContent = 'Request a quote';
-    else submit.textContent = 'Send enquiry';
+    submit.textContent = 'Get my free task review';
   }
   project.addEventListener('change', update);
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
