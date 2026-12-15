@@ -63,107 +63,64 @@ function setupMenu() {
   });
 }
 
-// Keep each example beside its description, including on narrow screens.
-function setupExamples() {
-  const showcase = document.querySelector('.showcase');
-  const stage = document.querySelector('.showroom');
-  const choices = [...showcase.querySelectorAll('.service button[aria-controls]')];
-  const compact = matchMedia('(max-width: 46rem)');
-  let current = choices[0];
+// These are editable examples, not performance claims or customer data.
+function setupTimeEstimate() {
+  const task = document.getElementById('task-name');
+  const fields = ['minutes-now', 'minutes-after', 'task-count'].map(id => document.getElementById(id));
+  const hours = document.getElementById('hours');
+  const annual = document.getElementById('annual');
+  const drafts = new Map();
+  const format = number => number.toLocaleString('en-GB', {maximumFractionDigits: 1});
+  const units = (n, noun) => format(n) + ' ' + noun + (n === 1 ? '' : 's');
 
-  function select(active) {
-    current = active;
-    for (const choice of choices) {
-      const selected = choice === current;
-      choice.setAttribute('aria-expanded', String(selected));
-      choice.setAttribute('aria-disabled', String(selected && !compact.matches));
-      for (const id of choice.getAttribute('aria-controls').split(' ')) {
-        document.getElementById(id).hidden = !selected;
-      }
-    }
-    stage.hidden = !current;
-    const parent = current && compact.matches ? current.closest('.service') : showcase;
-    if (stage.parentElement !== parent) parent.append(stage);
-  }
-
-  choices.forEach(choice => choice.addEventListener('click', () => {
-    if (current === choice && !compact.matches) return;
-    select(choice === current ? null : choice);
-    if (current && compact.matches) choice.scrollIntoView({ block: 'start' });
-  }));
-  compact.addEventListener('change', () => select(current || choices[0]));
-  select(current);
-
-  // Illustrative data only. No orders, invoices or messages leave the page.
-  const run = document.querySelector('#run-order');
-  const tasks = document.querySelectorAll('.timeline li');
-  const status = document.querySelector('#order-status');
-  let order = 1042;
-  run.addEventListener('click', async () => {
-    run.disabled = true;
-    const id = ++order;
-    const amount = [240, 128, 370, 86][(id - 1042) % 4];
-    document.querySelector('#order-id').textContent = '#' + id + ' · £' + amount + '.00';
-    status.textContent = 'Processing sample order ' + id;
-    tasks.forEach(task => task.classList.add('waiting'));
-    for (const task of tasks) {
-      await new Promise(done => setTimeout(done, 430));
-      task.classList.remove('waiting');
-    }
-    run.disabled = false;
-    status.textContent = 'Sample order ' + id + ' complete. Invoice created and team notified in this demo.';
-  });
-
-  const weekly = [[780, 1240, 950, 1430, 1850, 1150, 1020], [850, 640, 1260, 950, 1280, 770, 960]];
-  const period = document.querySelector('#period');
-  function drawChart() {
-    const values = weekly[period.selectedIndex];
-    document.querySelector('#sales').textContent = '£' + values.reduce((a,b) => a+b).toLocaleString('en-GB');
-    const bars = values.map((value, i) => {
-      const bar = document.createElement('div');
-      const day = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i];
-      bar.textContent = day;
-      bar.title = day + ' £' + value;
-      bar.setAttribute('role', 'img');
-      bar.setAttribute('aria-label', bar.title);
-      bar.style.setProperty('--bar', (value / 20) + '%');
-      if (value === Math.max(...values)) bar.className = 'peak';
-      return bar;
+  function calculate() {
+    const values = fields.map(field => field.valueAsNumber);
+    const [now, after, count] = values;
+    const minutes = (now - after) * count;
+    const valid = fields.map((field,i) => {
+      const ok = field.validity.valid && Number.isFinite(values[i]) && values[i] >= 0;
+      field.setAttribute('aria-invalid', String(!ok));
+      return ok;
     });
-    document.querySelector('.chart').replaceChildren(...bars);
+    drafts.set(task.value, fields.map(field => field.value));
+    let result, summary;
+    if (valid.includes(false) || !Number.isSafeInteger(Math.round(minutes * 48))) {
+      result = '—';
+      summary = 'Use zero or more minutes and a whole number of times per week.';
+    } else if (minutes <= 0) {
+      result = '0 min';
+      summary = minutes < 0 ? 'That would take longer than it does now.' : 'These timings would save no time.';
+    } else {
+      const rounded = Math.round(minutes);
+      const h = Math.floor(rounded / 60);
+      const m = rounded % 60;
+      result = h && m ? format(h) + ' hr ' + m + ' min'
+        : h ? units(h, 'hour') : minutes < 1 ? 'Under 1 min' : m + ' min';
+      const overYear = minutes * 48 / 60;
+      summary = (overYear < 1 ? 'Under 1 hour' : units(Math.round(overYear * 10) / 10, 'hour')) + ' over 48 working weeks';
+    }
+    hours.textContent = result;
+    hours.classList.toggle('long', result.length > 8);
+    annual.textContent = summary;
   }
-  period.addEventListener('change', drawChart);
-  drawChart();
-
-  const shipment = document.querySelector('#shipment');
-  const updates = [
-    ['Preparing your order', 'We’ll email you when it leaves our warehouse.'],
-    ['Out for delivery', 'Due today between 2pm and 4pm.'],
-    ['Delivered', 'Signed for at reception on Monday at 10.15am.']
-  ];
-  function track() {
-    const step = shipment.selectedIndex;
-    document.querySelector('#track-status').textContent = updates[step][0];
-    document.querySelector('#track-detail').textContent = updates[step][1];
-    document.querySelectorAll('.progress i').forEach((el,i) => el.classList.toggle('complete', i <= step));
+  function choose() {
+    const defaults = task.selectedOptions[0].dataset;
+    document.getElementById('example-unit').textContent = defaults.unit;
+    document.getElementById('report-file').hidden = task.value !== 'reports';
+    const values = drafts.get(task.value) || [defaults.now, defaults.after, defaults.count];
+    fields.forEach((field, index) => { field.value = values[index]; });
+    calculate();
   }
-  shipment.addEventListener('change', track);
-  track();
-
-  const examples = [
-    ['When can we deliver to Glasgow?', 'Standard delivery takes two working days. Order before 2pm for next-day delivery.', 'Delivery guide, page 2'],
-    ['How do we arrange a return?', 'Open the order, select “Request collection” and choose a date within 30 days of delivery.', 'Returns policy, page 1'],
-    ['Can we give a discount on 60 units?', 'Yes. Orders of 50 or more qualify for a 10% discount.', 'Trade price list, page 4']
-  ];
-  const prompts = document.querySelectorAll('.prompts button');
-  function ask(i) {
-    prompts.forEach((p,j) => p.setAttribute('aria-pressed', String(i === j)));
-    ['question','answer','source'].forEach((field,j) => {
-      document.getElementById(field).textContent = examples[i][j];
+  for (const link of document.querySelectorAll('.work[data-task]')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      task.value = link.dataset.task;
+      choose();
     });
   }
-  prompts.forEach((p,i) => p.addEventListener('click', () => ask(i)));
-  ask(0);
+  task.addEventListener('change', choose);
+  fields.forEach(field => field.addEventListener('input', calculate));
+  choose();
 }
 
 // The sample is public. Private project sign-in belongs on a server.
@@ -211,16 +168,30 @@ function setupContact() {
   const project = form.querySelector('#project');
   const failure = form.querySelector('#formError');
   const success = document.querySelector('#success');
+  const note = form.querySelector('#example-note');
+  const example = note.querySelector('input');
+  const task = document.querySelector('#task-name');
+  function useExample(text = '') {
+    note.hidden = example.disabled = !text;
+    example.value = text;
+    note.querySelector('span').textContent = text || '';
+  }
+  note.querySelector('button').addEventListener('click', () => {
+    useExample();
+    update();
+    message.focus();
+  });
   const defaultPlaceholder = message.placeholder;
   const suggestions = {
     'Free 20-minute call': 'What would you like to discuss? Let me know a good time to call.',
     'Excel help': 'What do you want the spreadsheet to do? A short description is enough. Please leave out customer data.',
     'Monthly build': 'For example, we’d like a dashboard that shows sales and unpaid invoices from our weekly Excel export.',
-    'One-off build': 'What would you like us to build? Tell us who will use it and what they need to do.'
+    'One-off build': 'What do you need us to build or fix? For example, a booking website or an Excel tracker.',
+    'Custom project': 'Which parts of your process need to work together? A brief description is enough.'
   };
   function update() {
     const interest = project.value;
-    message.placeholder = suggestions[interest] || defaultPlaceholder;
+    message.placeholder = !note.hidden ? 'How do you handle this today and which step takes the most time?' : suggestions[interest] || defaultPlaceholder;
     if (interest === 'Free 20-minute call') submit.textContent = 'Request a free call';
     else if (interest === 'Free task review') submit.textContent = 'Get my free review';
     else if (suggestions[interest]) submit.textContent = 'Request a quote';
@@ -229,7 +200,11 @@ function setupContact() {
   project.addEventListener('change', update);
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
     link.addEventListener('click', () => {
-      if (link.dataset.interest) project.value = link.dataset.interest;
+      if (link.dataset.interest) {
+        project.value = link.dataset.interest;
+        // Carry just the topic into the form. Estimates are never submitted.
+        useExample(link.id === 'discuss-task' && task.value !== 'other' ? task.selectedOptions[0].textContent : '');
+      }
       update();
     });
   });
@@ -255,6 +230,7 @@ function setupContact() {
       update();
     }
     form.reset();
+    useExample();
     update();
     if (success.showModal) success.showModal();
     else success.setAttribute('open', '');
@@ -266,7 +242,7 @@ setupConsent();
 if (document.querySelector('#projectLogin')) setupPortal();
 if (document.querySelector('#contactForm')) {
   setupMenu();
-  setupExamples();
+  setupTimeEstimate();
   setupContact();
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => {
@@ -280,7 +256,7 @@ if (document.querySelector('#contactForm')) {
     const section = document.getElementById(location.hash.slice(1));
     if (section?.matches('details')) section.open = true;
   };
-  document.querySelectorAll('.terms a').forEach(link => {
+  document.querySelectorAll('a.terms, a[href="#process"]').forEach(link => {
     link.addEventListener('click', () => document.getElementById(link.hash.slice(1)).open = true);
   });
   openTerms();
