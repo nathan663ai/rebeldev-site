@@ -216,7 +216,7 @@ function setupContact() {
   function update() {
     const interest = project.value;
     message.placeholder = !note.hidden ? 'How do you handle this today and which step takes the most time?' : suggestions[interest] || defaultPlaceholder;
-    submit.textContent = 'Get my free task review';
+    submit.textContent = 'Get in touch';
   }
   project.addEventListener('change', update);
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
