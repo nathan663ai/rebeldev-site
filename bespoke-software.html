@@ -151,10 +151,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css?v=11" />
-<script src="assets/site.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=12" />
+<script src="assets/site.js?v=10" defer></script>
 </head>
-<body id="top">
+<body id="top" class="studio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="navigation">
   <div class="wrap nav-row">
@@ -186,13 +186,12 @@
           <a class="service-project" href="/#case">
             <span class="project-trail" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#file-text"></use></svg> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#receipt-pound-sterling"></use></svg></span>
             <span><small>UK logistics project</small><strong>20+ hours saved every week</strong></span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-up-right"></use></svg>
           </a>
         </div>
       </details>
+      <a href="/#case">Results</a>
       <a href="/#capabilities">Examples</a>
-      <a href="/#time">Time calculator</a>
-      <a href="/#case">Our work</a>
+      <a href="/#process">How it works</a>
       <a href="/#pricing">Pricing</a>
       <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#lock-keyhole"></use></svg> Customer portal</a>
     </nav>
@@ -208,26 +207,33 @@
         <h1 id="service-title">One system for <em>your whole team.</em></h1>
         <p>We build and look after custom software, from quote calculators to customer portals. Your team can track a job from the first enquiry to the final invoice.</p>
         <div class="actions">
-          <a class="button primary" href="#contact" data-interest="Custom project">Get in touch</a>
-          <a class="example-link" href="#checks">See a job tracker <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-down"></use></svg></a>
+          <a class="button primary" href="#contact" data-interest="Custom project">Get my free task review</a>
+          <a class="example-link" href="#checks">Portal example</a>
         </div>
-        <small class="next-reply">Nathan will email you within one working day.</small>
-        <a class="result-link" href="/#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg> <span>How Nathan replaced four systems and a spreadsheet</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-right"></use></svg></a>
+        <small class="next-reply">Nathan replies within one working day.</small>
+        <a class="result-link" href="/#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg> <span>How Nathan replaced four systems and a spreadsheet</span></a>
       </div>
-      <div class="service-picture" aria-hidden="true">
-        <div class="scene tracking" aria-hidden="true">
-            <div class="paper package">
-              <div class="parcel-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#package"></use></svg> <b>Order #1068</b><i>On its way</i></div>
-              <div class="journey"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#check"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#map-pin"></use></svg></span></div>
-              <div class="eta">Delivery today <b>2pm – 4pm</b></div>
-            </div>
-          </div>
+      <div class="service-object">
+        <span class="sculpture code" aria-hidden="true">
+            <img src="assets/services-768.webp" width="768" height="768" alt=""
+                 srcset="assets/services-256.webp 256w, assets/services-768.webp 768w" sizes="(max-width: 50rem) min(108vw, 520px), min(60vw, 800px)" />
+          </span>
+        <div aria-hidden="true" class="object-status"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#circle-check"></use></svg><div><strong>Order #1068</strong>Delivery today, 2pm to 4pm</div></div>
       </div>
     </div>
   </section>
   <section class="section example-guide" id="checks" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="guide-intro">
+        <div class="service-picture" aria-hidden="true">
+          <div class="scene tracking" aria-hidden="true">
+              <div class="paper package">
+                <div class="parcel-title"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#package"></use></svg> <b>Order #1068</b><i>On its way</i></div>
+                <div class="journey"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#check"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg></span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#map-pin"></use></svg></span></div>
+                <div class="eta">Delivery today <b>2pm – 4pm</b></div>
+              </div>
+            </div>
+        </div>
         <span class="eyebrow">Worked example · Customer portal</span>
         <h2 id="guide-title">“Where’s my order?”</h2>
         <dl class="guide-example">
@@ -301,11 +307,7 @@
       </div>
       <form id="contactForm" action="https://formspree.io/f/mojylrdq" method="post">
         <input type="hidden" name="service" value="Bespoke software">
-        <div class="example-note" id="example-note" hidden>
-          <span id="example-label"></span>
-          <input type="hidden" name="example" disabled>
-          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#x"></use></svg></button>
-        </div>
+        <input type="hidden" name="example" disabled>
         <label>What would you like help with?
           <textarea name="message" id="message" aria-describedby="private-note" rows="4" placeholder="Tell me who needs to use the system and what they should be able to do. A real example of a typical job is a good place to start." required></textarea>
         </label>

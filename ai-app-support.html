@@ -151,10 +151,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/dm-sans.woff2" />
-<link rel="stylesheet" href="assets/site.css?v=11" />
-<script src="assets/site.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=12" />
+<script src="assets/site.js?v=10" defer></script>
 </head>
-<body id="top">
+<body id="top" class="studio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="navigation">
   <div class="wrap nav-row">
@@ -186,13 +186,12 @@
           <a class="service-project" href="/#case">
             <span class="project-trail" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#file-text"></use></svg> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#truck"></use></svg> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#receipt-pound-sterling"></use></svg></span>
             <span><small>UK logistics project</small><strong>20+ hours saved every week</strong></span>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-up-right"></use></svg>
           </a>
         </div>
       </details>
+      <a href="/#case">Results</a>
       <a href="/#capabilities">Examples</a>
-      <a href="/#time">Time calculator</a>
-      <a href="/#case">Our work</a>
+      <a href="/#process">How it works</a>
       <a href="/#pricing">Pricing</a>
       <a class="nav-portal" href="portal.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#lock-keyhole"></use></svg> Customer portal</a>
     </nav>
@@ -208,28 +207,35 @@
         <h1 id="service-title">Finish your <em>AI-built app.</em></h1>
         <p>Got an app or website that works in a demo but struggles with real orders or bookings? We’ll check what you’ve built, keep what works and quote for the fixes.</p>
         <div class="actions">
-          <a class="button primary" href="#contact" data-interest="Existing project">Get in touch</a>
-          <a class="example-link" href="#checks">See the checks <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-down"></use></svg></a>
+          <a class="button primary" href="#contact" data-interest="Existing project">Get my free task review</a>
+          <a class="example-link" href="#checks">Launch checks</a>
         </div>
-        <small class="next-reply">Nathan will email you within one working day.</small>
-        <a class="result-link" href="/#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#code-xml"></use></svg> <span>See the system Nathan built for a UK logistics team</span> <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#arrow-right"></use></svg></a>
+        <small class="next-reply">Nathan replies within one working day.</small>
+        <a class="result-link" href="/#case"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#code-xml"></use></svg> <span>See the system Nathan built for a UK logistics team</span></a>
       </div>
-      <div class="service-picture" aria-hidden="true">
-        <div class="scene booking" aria-hidden="true">
-            <div class="paper calendar">
-              <div class="browser-bar"><i></i><i></i><i></i><div></div></div>
-              <b>Book a visit</b>
-              <div class="days"><span>Mon<i>14</i></span><span>Tue<i>15</i></span><span>Wed<i>16</i></span><span>Thu<i>17</i></span><span>Fri<i>18</i></span></div>
-              <div class="slots"><span>09:00</span><span>11:30</span><span>14:00</span></div>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#mouse-pointer-2"></use></svg>
-            </div>
-          </div>
+      <div class="service-object">
+        <span class="sculpture repair" aria-hidden="true">
+            <img src="assets/services-768.webp" width="768" height="768" alt=""
+                 srcset="assets/services-256.webp 256w, assets/services-768.webp 768w" sizes="(max-width: 50rem) min(108vw, 520px), min(60vw, 800px)" />
+          </span>
+        <div aria-hidden="true" class="object-status"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#circle-check"></use></svg><div><strong>Double booking</strong>Blocked before confirmation</div></div>
       </div>
     </div>
   </section>
   <section class="section example-guide" id="checks" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="guide-intro">
+        <div class="service-picture" aria-hidden="true">
+          <div class="scene booking" aria-hidden="true">
+              <div class="paper calendar">
+                <div class="browser-bar"><i></i><i></i><i></i><div></div></div>
+                <b>Book a visit</b>
+                <div class="days"><span>Mon<i>14</i></span><span>Tue<i>15</i></span><span>Wed<i>16</i></span><span>Thu<i>17</i></span><span>Fri<i>18</i></span></div>
+                <div class="slots"><span>09:00</span><span>11:30</span><span>14:00</span></div>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#mouse-pointer-2"></use></svg>
+              </div>
+            </div>
+        </div>
         <span class="eyebrow">Worked example · Booking app</span>
         <h2 id="guide-title">One slot. Two customers.</h2>
         <dl class="guide-example">
@@ -244,19 +250,19 @@
         </dl>
       </div>
       <div>
-        <h3 class="guide-subtitle">Three checks to try with test accounts.</h3>
+        <h3 class="guide-subtitle">What we test before you launch.</h3>
         <ul class="guide-steps">
           <li>
             <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#check"></use></svg></span>
-            <div><h4>Two people choose the same time</h4><p>Try booking the same slot from two test accounts. Check that the diary contains just one entry and only that customer gets a confirmation.</p></div>
+            <div><h4>Two people choose the same time</h4><p>We try to book the same slot twice. We check that the diary shows one entry and only that customer gets a confirmation.</p></div>
           </li>
           <li>
             <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#check"></use></svg></span>
-            <div><h4>Someone changes their plans</h4><p>Move a booking to Friday. Check that the old slot reopens, both calendars update and the Wednesday reminder is cancelled.</p></div>
+            <div><h4>Someone changes their plans</h4><p>We move a booking to Friday and check the old slot reopens, both calendars update and the Wednesday reminder stops.</p></div>
           </li>
           <li>
             <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#check"></use></svg></span>
-            <div><h4>A confirmation email fails</h4><p>Check that staff can find the original booking and resend the confirmation without creating a second appointment.</p></div>
+            <div><h4>A confirmation email fails</h4><p>We check that staff can resend the confirmation without creating another booking.</p></div>
           </li>
         </ul>
       </div>
@@ -298,11 +304,7 @@
       </div>
       <form id="contactForm" action="https://formspree.io/f/mojylrdq" method="post">
         <input type="hidden" name="service" value="Help with AI-built apps">
-        <div class="example-note" id="example-note" hidden>
-          <span id="example-label"></span>
-          <input type="hidden" name="example" disabled>
-          <button type="button" aria-label="Remove task"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg?v=8#x"></use></svg></button>
-        </div>
+        <input type="hidden" name="example" disabled>
         <label>What would you like help with?
           <textarea name="message" id="message" aria-describedby="private-note" rows="4" placeholder="I built a booking app. What should happen if two people try to book the same slot?" required></textarea>
         </label>

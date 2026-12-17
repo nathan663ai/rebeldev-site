@@ -84,59 +84,6 @@ function setupMenu() {
   });
 }
 
-// These are editable examples, not performance claims or customer data.
-function setupTimeEstimate() {
-  const task = document.getElementById('task-name');
-  const fields = ['minutes-now', 'minutes-after', 'task-count'].map(id => document.getElementById(id));
-  const hours = document.getElementById('hours');
-  const annual = document.getElementById('annual');
-  const drafts = new Map();
-  const format = number => number.toLocaleString('en-GB', {maximumFractionDigits: 1});
-  const units = (n, noun) => format(n) + ' ' + noun + (n === 1 ? '' : 's');
-
-  function calculate() {
-    const values = fields.map(field => field.valueAsNumber);
-    const [now, after, count] = values;
-    const minutes = (now - after) * count;
-    const valid = fields.map((field,i) => {
-      const ok = field.validity.valid && Number.isFinite(values[i]) && values[i] >= 0;
-      field.setAttribute('aria-invalid', String(!ok));
-      return ok;
-    });
-    drafts.set(task.value, fields.map(field => field.value));
-    let result, summary;
-    if (valid.includes(false) || !Number.isSafeInteger(Math.round(minutes * 48))) {
-      result = 'Check inputs';
-      summary = 'Use zero or more minutes and a whole number of times per week.';
-    } else if (minutes <= 0) {
-      result = '0 min';
-      summary = minutes < 0 ? 'That would take longer than it does now.' : 'These timings would save no time.';
-    } else {
-      const rounded = Math.round(minutes);
-      const h = Math.floor(rounded / 60);
-      const m = rounded % 60;
-      result = h && m ? format(h) + ' hr ' + m + ' min'
-        : h ? units(h, 'hour') : minutes < 1 ? 'Under 1 min' : m + ' min';
-      const overYear = minutes * 48 / 60;
-      summary = (overYear < 1 ? 'Under 1 hour' : units(Math.round(overYear * 10) / 10, 'hour')) + ' over 48 working weeks';
-    }
-    hours.textContent = result;
-    hours.classList.toggle('long', result.length > 8);
-    annual.textContent = summary;
-  }
-  function choose() {
-    const defaults = task.selectedOptions[0].dataset;
-    document.getElementById('own-task').hidden = task.value !== 'other';
-    document.getElementById('example-unit').textContent = defaults.unit;
-    const values = drafts.get(task.value) || [defaults.now, defaults.after, defaults.count];
-    fields.forEach((field, index) => { field.value = values[index]; });
-    calculate();
-  }
-  task.addEventListener('change', choose);
-  fields.forEach(field => field.addEventListener('input', calculate));
-  choose();
-}
-
 // The sample is public. Private project sign-in belongs on a server.
 // No codes are saved or transmitted. Never put customer data or secrets here.
 function setupPortal() {
@@ -182,19 +129,6 @@ function setupContact() {
   const project = form.querySelector('#project');
   const failure = form.querySelector('#formError');
   const success = document.querySelector('#success');
-  const note = form.querySelector('#example-note');
-  const example = note.querySelector('input');
-  const task = document.querySelector('#task-name');
-  function useExample(text = '') {
-    note.hidden = example.disabled = !text;
-    example.value = text;
-    note.querySelector('span').textContent = text || '';
-  }
-  note.querySelector('button').addEventListener('click', () => {
-    useExample();
-    update();
-    message.focus();
-  });
   const defaultPlaceholder = message.placeholder;
   const suggestions = {
     'Free 20-minute call': 'What would you like to discuss? Let me know a good time to call.',
@@ -207,23 +141,13 @@ function setupContact() {
   };
   function update() {
     const interest = project.value;
-    message.placeholder = !note.hidden ? 'How do you handle this today and which step takes the most time?' : suggestions[interest] || defaultPlaceholder;
+    message.placeholder = suggestions[interest] || defaultPlaceholder;
     submit.textContent = 'Get in touch';
   }
   project.addEventListener('change', update);
   document.querySelectorAll('a[href="#contact"]').forEach(link => {
     link.addEventListener('click', () => {
-      if (link.dataset.interest) {
-        project.value = link.dataset.interest;
-        // Show the chosen topic for review before submitting. Keep timings local.
-        if (task && link.id === 'discuss-task') {
-          useExample(task.value === 'other'
-            ? document.getElementById('task-description').value.trim()
-            : task.selectedOptions[0].textContent);
-        } else {
-          useExample();
-        }
-      }
+      if (link.dataset.interest) project.value = link.dataset.interest;
       update();
     });
   });
@@ -249,8 +173,6 @@ function setupContact() {
       update();
     }
     form.reset();
-    if (task) document.getElementById('task-description').value = '';
-    useExample();
     update();
     if (success.showModal) success.showModal();
     else success.setAttribute('open', '');
@@ -273,7 +195,6 @@ if (!notice.hidden) {
 if (document.querySelector('#projectLogin')) setupPortal();
 if (document.querySelector('#contactForm')) {
   setupMenu();
-  if (document.getElementById('task-name')) setupTimeEstimate();
   setupContact();
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => {
