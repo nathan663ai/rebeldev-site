@@ -305,12 +305,10 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .solutions { padding-bottom: 0 }
 .gallery-intro { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem }
 .gallery-intro p { max-width: 20.4em; font-size: 1.1rem; margin-bottom: .18rem }
-.work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.8rem clamp(1.2rem,2.2vw,2rem) }
+.work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.8rem clamp(1.2rem,2.2vw,2rem) }
 .work { display: block; container-type: inline-size; border-radius: 1.25rem }
-.work h3 { display: flex; gap: .58rem; align-items: center; justify-content: space-between; margin-top: 1.15rem; font-size: clamp(1.23rem, 1.68vw, 1.58rem) }
-.work h3 .icon { width: 1.76rem; height: 1.76rem; padding: .19rem; color: #292b30; border-radius: 50%; transition: background .2s, transform .2s }
-.work p { font-size: 1.035rem; margin-top: .44rem; letter-spacing: -.009em }
-.work:is(:hover,:focus-visible) h3 .icon { background: var(--yellow); transform: translate(2px,2px) }
+.work h3 { font-size: clamp(1.28rem, 1.82vw, 1.74rem); margin-top: .48rem }
+.work p { max-width: 50ch; font-size: 1.065rem; margin-top: .55rem; letter-spacing: -.01em }
 .scene {
   position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 1.81;
   font-size: 4.25cqi; font-weight: 580; letter-spacing: -.015em; line-height: 1.3;
@@ -325,10 +323,6 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .scene b { display: block; font-weight: 710 }
 .scene small { display: block; font-size: .83em; font-weight: 540; color: #54575f; letter-spacing: -.005em }
 .paper { position: absolute; background: white; border-radius: .91em; box-shadow: 0 1.1em 2em -.7em #15172935,0 .3em .5em -.16em #14142b12; transition: translate .3s ease-out }
-@media (hover:hover) {
-  .work:hover .paper { translate: 0 -.22em }
-  .work:hover .paper:last-child { translate: 0 -.4em }
-}
 .inbox { --wash: #ffe59a; --tint: #ffbd12 }
 .mail-order, .bill { display: flex; align-items: center; gap: .83em; width: 62%; padding: .86em 1.05em }
 .tile-icon { display: grid; place-items: center; border-radius: .78em; width: 2.58em; height: 2.58em; background: #ffdb63 }
@@ -341,37 +335,7 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .bill small { color: #d6d6db }
 .tick { display: grid; place-items: center; color: #092915; background: #79e2a8; width: 1.5em; height: 1.5em; border-radius: 50%; margin-left: auto }
 .tick .icon { width: 1em; stroke-width: 3 }
-.sales { --wash: #c9eee4; --tint: #75c9b1 }
-.ledger { width: 67%; left: 12%; top: 8.5%; padding: .8em 1.24em 1em }
-.ledger-top, .week, .stage, .eta, .parcel-title, .client, .days, .slots { display: flex; justify-content: space-between; align-items: center }
-.ledger-top b { font-size: 1.38em; letter-spacing: -.04em }
-.ledger-top .icon { color: #267260; padding: .32em; width: 2.24em; height: 2.24em; background: #dcf5ec; border-radius: .62em }
-.columns { display: flex; align-items: end; height: 3.47em; margin-top: .44em; justify-content: space-between; background: repeating-linear-gradient(0deg,#e9eeed 0 1px,transparent 1px 33.333%) }
-.columns i { background: #7cccb6; flex: 0 0 10%; height: 42.16%; border-radius: .25em .25em 0 0 }
-.columns i:nth-child(2) { height: 67.03% }
-.columns i:nth-child(3) { height: 51.35% }
-.columns i:nth-child(4) { height: 77.3% }
-.columns i:nth-child(5) { height: 100%; background: #144e43 }
-.columns i:nth-child(6) { height: 62.16% }
-.columns i:nth-child(7) { height: 55.14% }
-.week { color: #535a59; font-size: .65em; margin-top: .38em }
-.week span { width: 10%; text-align: center }
-.delivered,.reminder { display: flex; align-items: center; gap: .62em; padding: .7em 1em; font-size: .9em; font-weight: 680; border-radius: 2rem }
-.delivered { bottom: 6.5%; right: 5%; color: white; background: #114338 }
-.delivered .icon { color: #8deecc }
-.leads { --wash: #e1daff; --tint: #b1a3fc }
-.pipeline { left: 13%; width: 74%; top: 15%; padding: 1.24em 1.15em 1.55em }
-.client { gap: .63em }
-.client span { width: 2.8em; height: 2.8em; display: grid; place-items: center; border-radius: 50%; background: #e6dffd; color: #473287; font-weight: 700; font-size: .88em }
-.client b { font-size: .95em; margin-right: auto }
-.client strong { font-size: 1.08em }
-.rail { display: flex; gap: .33em; margin-block: 1.18em .42em }
-.rail i { height: .43em; border-radius: .5em; flex: 1; background: #7452d7 }
-.rail i:last-child { background: #e9e8f1 }
-.stage { font-size: .79em; color: #65616e }
-.stage span:nth-child(2) { margin-right: 1.8em; color: #5c3bc4; font-weight: 700 }
-.reminder { right: 6%; bottom: 11%; color: white; background: #3c257f }
-.reminder .icon { width: 1.12em }
+.eta, .parcel-title, .days, .slots { display: flex; justify-content: space-between; align-items: center }
 .booking { --wash: #d3eaff; --tint: #92beff }
 .calendar { left: 15%; width: 70%; top: 9%; overflow: hidden; padding: 0 1.15em 1.04em }
 .browser-bar { background: #eff4fa; display: flex; align-items: center; gap: .28em; padding: .57em .75em; margin: 0 -1.15em .77em }
@@ -387,9 +351,6 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .slots span:nth-child(2) { background: #2458b3; color: white }
 .calendar > .icon { position: absolute; left: 54%; bottom: .36em; fill: #111; stroke: white; stroke-width: 1.5; width: 1.7em; height: 1.7em; filter: drop-shadow(0 2px 1px #0b0b1c30) }
 .questions-art { --wash: #ffdfb0; --tint: #ffaa85 }
-.question-bubble, .answer-bubble { font-weight: 590; letter-spacing: -.01em; font-size: .95em; padding: .93em 1.16em; line-height: 1.44 }
-.question-bubble { right: 7%; top: 19%; background: #191a20; color: white; border-bottom-right-radius: .16em }
-.answer-bubble { left: 21%; bottom: 18%; width: 71%; border-bottom-left-radius: .16em }
 .bot-mark { border-radius: 50%; background: #18191c; position: absolute; left: 6.5%; width: 12%; bottom: 18%; aspect-ratio: 1; display: grid; place-items: center }
 .bot-mark img { width: 62% }
 .tracking { --wash: #ffea9d; --tint: #f9bf20 }
@@ -405,11 +366,80 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .journey .icon { width: 1.1em }
 .eta { font-size: .92em; color: #cdced4 }
 .eta b { color: white }
-.gallery-intro a {
-  color: var(--black); font-weight: 670; text-decoration: underline; text-underline-offset: .24em;
-  text-decoration-color: #e4ae00; text-decoration-thickness: 2px;
+/* Illustrative records. Drawn at the width of their card, independent of viewport size. */
+.work-category { display: block; margin-top: 1.23rem; font-size: .78rem; font-weight: 760; color: #575963; letter-spacing: .105em; text-transform: uppercase }
+.gallery-intro h2 { max-width: 19ch }
+.snapshot {
+  display: grid; place-items: center; aspect-ratio: 1.88; font-size: 3.85cqi;
+  --wash: #c9eee4; --tint: #74c9b1; --deep: #105448; --stamp: #e2f5ed;
 }
-.gallery-intro a:hover { text-decoration-color: currentColor }
+.snapshot::before { opacity: .55 }
+.sheet-ui, .flag, .chat-question, .chat-answer {
+  box-shadow: 0 .82em 1.65em -.6em #13173435,0 .09em .21em #11152b0a;
+}
+.sheet-ui {
+  position: relative; width: 74%; margin-bottom: .8em; padding: 1em 1.15em 1.4em; background: #fff;
+  border-radius: 1em; color: #161720; transform: rotate(-2deg);
+}
+.sheet-head, .match-row, .cost-row, .supply-line, .appointment, .snapshot .flag, .match-row b, .chat-answer small { display: flex; align-items: center }
+.sheet-head { gap: .5em; font-weight: 760; letter-spacing: -.035em; margin-bottom: .7em; font-size: 1.02em }
+.sheet-head > .icon { color: var(--deep); width: 1.24em; height: 1.24em }
+.sheet-head b, .supply-line strong { margin-left: auto; border-radius: 2em; padding: .35em .67em; font-size: .72em; letter-spacing: -.01em; color: var(--deep); background: var(--stamp) }
+.match-row, .cost-row { border-top: 1px solid #e6e7ed; gap: .6em; padding-block: .51em; font-size: .85em; color: #484956 }
+.match-row b, .cost-row b { margin-left: auto; gap: .25em; font-weight: 690; color: var(--deep) }
+.match-row .icon { width: 1.1em; height: 1.1em; stroke-width: 2.2 }
+.snapshot:not(.briefing) .match-row:last-child b, .cost-row:last-child b { color: #a63d12 }
+.snapshot .flag {
+  position: absolute; bottom: 6%; right: 8%; padding: .69em 1.1em; gap: .49em; border-radius: 2em;
+  font-size: .88em; font-weight: 680; background: var(--deep); color: white;
+}
+.snapshot:is(.costing,.matching,.briefing,.order-check) .sheet-ui { padding-bottom: 1.69em; margin-bottom: 1.05em }
+.snapshot:is(.costing,.job-booking,.briefing) .sheet-ui { transform: rotate(1.5deg) }
+.snapshot:is(.costing,.job-booking,.briefing) .flag { right: auto; left: 8% }
+.snapshot .bot-mark { bottom: 12% }
+.flag .icon { width: 1.25em; height: 1.25em }
+.snapshot.supply { --wash: #c4f1de; --tint: #6bcba9 }
+.supply .sheet-ui, .job-booking .sheet-ui, .snapshot.tracking .sheet-ui { padding-bottom: 1.6em }
+.supply-line { padding-block: .8em; border-block: 1px solid #e6e7ed; gap: .64em }
+.supply-line > div { display: flex; background: var(--stamp); padding: .52em; color: var(--deep); border-radius: .55em }
+.supply-line span { font-size: .78em; color: #54555c }
+.supply-line b { color: #15171c; font-size: 1.36em }
+.supply-line strong { color: #804401; background: #ffedb5; font-size: .78em }
+.supplier-note { margin-top: .85em; font-size: .81em; color: #484956 }
+.snapshot.briefing { --wash: #ccedff; --tint: #8ab9fa; --deep: #143569 }
+.snapshot.costing { --wash: #e4dfff; --tint: #b1a3fc; --deep: #462d8b; --stamp: #eee7ff }
+.cost-row span { width: 5.6em }
+.cost-row i { position: relative; flex: 1; border-radius: 1em; height: .58em; background: #ece9f5 }
+.cost-row i::after { content: ""; display: block; background: #8860e8; width: 76%; height: 100%; border-radius: inherit }
+.cost-row:nth-child(3) i::after { width: 55% }
+.cost-row:last-child i::after { width: 100%; background: #e87949 }
+.cost-row b { font-size: .94em; width: 5.5em; text-align: right }
+.snapshot.order-check, .snapshot.matching { --wash: #ffedac; --tint: #ffbd12; --deep: #202127; --stamp: #ffea9d }
+.order-check .match-row:not(:last-child) b { color: #136254 }
+.order-check .flag .icon, .matching .flag .icon, .costing .flag .icon { color: var(--yellow) }
+.snapshot.job-booking { --wash: #d3eaff; --tint: #92beff; --deep: #143569; --stamp: #e7efff }
+.appointment { gap: 1em; border-top: 1px solid #e6e7ed; padding: 1.08em 0 .4em }
+.appointment strong { display: grid; text-align: center; color: #fff; font-size: .83em; border-radius: .7em; padding: .45em .95em; background: #2756ac }
+.appointment strong span { font-size: 2.1em; line-height: 1.12 }
+.appointment > span { color: #2954a2; font-size: .86em }
+.appointment b { color: #141720; font-size: 1.27em; margin: .17em 0 }
+.appointment small { font-size: .94em }
+.snapshot.questions-art { --wash: #ffe4c6; --tint: #ffa583 }
+.chat-question, .chat-answer { position: absolute; border-radius: 1em; font-weight: 610; padding: .95em 1.2em; line-height: 1.4 }
+.chat-question { right: 8%; top: 11.5%; background: #191a20; color: white; border-bottom-right-radius: .15em }
+.chat-answer { left: 21%; bottom: 12%; width: 71%; background: white; border-bottom-left-radius: .15em }
+.chat-answer small { color: #595763; margin-top: .72em; font-size: .76em; font-weight: 600; gap: .4em }
+.snapshot.tracking { --wash: #e0e7f3; --tint: #b6c2d5 }
+.snapshot.tracking .sheet-ui { background: #191a20; color: white }
+.snapshot.tracking .sheet-head > .icon { color: var(--yellow) }
+.snapshot.tracking .sheet-head b, .snapshot.tracking .flag { color: #171716; background: var(--yellow) }
+.snapshot.tracking .journey { margin-block: 1.24em }
+@media (max-width:46rem) {
+  .work-category { margin-top: 1rem; font-size: .74rem }
+  .work .snapshot { border-radius: 1rem; aspect-ratio: 1.7; font-size: 4.05cqi }
+  .work .sheet-ui { width: 79% }
+}
+
 .other-work {
   margin-top: 3rem; border-radius: 1.3rem; background: #fff; border: 1px solid #e1e1e0;
   display: grid; grid-template-columns: auto 1fr auto; gap: clamp(1.6rem,3vw,2.65rem);
@@ -463,12 +493,10 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .time-output img { width: 35%; position: absolute; right: -5%; top: -6%; z-index: -1; filter: drop-shadow(-4px 14px 14px #84540050) }
 .time-output > span { font-size: .81rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 740; max-width: 79% }
 .time-output output { margin: 1rem 0 2rem; max-width: 100%; overflow-wrap: anywhere }
-.time-output strong { display: block; max-width: 80%; font-size: clamp(2.65rem,4.7vw,4.6rem); font-weight: 750; letter-spacing: -.065em; line-height: 1.12; position: relative }
-.time-output strong.long { font-size: clamp(2rem,3.2vw,3.2rem) }
+.time-output strong { display: block; max-width: 100%; font-size: clamp(2.65rem,4.7vw,4.6rem); font-weight: 750; letter-spacing: -.065em; line-height: 1.12; position: relative }
+.time-output strong.long { max-width: 80%; font-size: clamp(2rem,3.2vw,3.2rem) }
 .time-output output span { display: block; margin-top: .6rem; font-weight: 560; font-size: 1.08rem }
 .time-output .button { font-size: .98rem; min-height: 3.2rem }
-.report-file { display: inline-flex; gap: .45rem; align-items: center; font-size: .91rem; font-weight: 620; margin-top: 1rem; text-decoration: underline; text-underline-offset: 3px }
-.report-file .icon { width: 1.1rem }
 .example-note { padding: .52rem .75rem .52rem .95rem; display: flex; align-items: center; justify-content: space-between; border-radius: .76rem; background: #ffca2811; border: 1px solid #ffca284a; font-size: .94rem; font-weight: 600; color: var(--yellow) }
 .example-note span { overflow-wrap: anywhere }
 .example-note button { display: grid; place-items: center; padding: .45rem; flex: none }
@@ -692,11 +720,6 @@ dialog p { margin: .8rem 0 1.35rem }
 .portal .button { width: 100%; margin-top: 1.3rem }
 .portal-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; font-size: .95rem; color: var(--muted) }
 #portalError { color: #ffc3c3; margin: .8rem 0 0; font-size: .95rem }
-.handover { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; border-radius: 1.25rem }
-.handover h2 { margin: 0; font-size: 1.28rem; letter-spacing: -.025em; display: flex; align-items: center; gap: .7rem }
-.handover .icon { color: var(--yellow) }
-.handover .button .icon { color: inherit }
-.portal .handover p { margin: .8rem 0 0; font-size: 1rem }
 /* Small screens */
 @media (max-width: 75rem) {
   .nav-links { gap: 1.08rem; font-size: .91rem }
@@ -789,9 +812,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .time-output img { width: 34%; top: -1.5% }
   .time-output > span { max-width: 82%; font-size: .76rem }
   .timings input { padding-inline: .68rem }
-  .job-flow { gap: .6rem }
-  .job-flow li { font-size: .99rem }
-  .job-flow li + li .icon:first-child { margin-right: 0 }
   .plans { gap: 1.1rem }
   .plan { padding: 1.55rem }
 }
@@ -806,9 +826,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .time-output output { margin-block: .5rem 1.4rem; max-width: 69% }
   .case .split { gap: 1.65rem }
   .case h2 { font-size: 4.5vw }
-  .job-flow { gap: .45rem }
-  .job-flow li { gap: .33rem }
-  .job-flow .icon { width: 1.07em }
   .case .split p:not(.fine) { margin-block: 1rem 1.35rem }
   .plan { padding: 1.35rem }
   .plan h3 { font-size: 1.36rem }
@@ -817,7 +834,7 @@ dialog p { margin: .8rem 0 1.35rem }
 @media (max-width: 46rem) {
   .solutions { padding-bottom: 0 }
   .work-grid { grid-template-columns: 1fr; gap: 2.15rem }
-  .work h3 { margin-top: .9rem; font-size: 1.34rem }
+  .work h3 { margin-top: .45rem; font-size: 1.34rem }
   .work p { margin-top: .32rem }
   .gallery-intro { margin-bottom: 1.6rem }
   .gallery-intro p { font-size: 1rem }
@@ -837,13 +854,9 @@ dialog p { margin: .8rem 0 1.35rem }
   .time-output output span { font-size: .99rem; margin-top: .83rem }
   .time-output img { width: 33%; right: -4%; top: -5% }
   .time-output img { max-width: 8.25rem }
-  .report-file { align-self: center; font-size: .86rem }
   .time-output .button { width: 100%; min-height: 2.95rem; padding: .75rem }
   .case .split { gap: 1.8rem }
-  .case-photo { order: 2; min-height: auto; height: auto; border-radius: 1.25rem; aspect-ratio: 1.55 }
   .case h2 { font-size: clamp(2rem, 9vw, 2.9rem) }
-  .job-flow li { font-size: 1.01rem }
-  .job-flow { gap: .6rem }
   .plans { grid-template-columns: 1fr; gap: 1.12rem }
   .plan h3 { font-size: 1.52rem }
   .plan td { padding-block: .56rem }
@@ -853,8 +866,6 @@ dialog p { margin: .8rem 0 1.35rem }
 @media (max-width: 24rem) {
   .time-controls { padding-inline: .35rem }
   .timings label { font-size: .785rem }
-  .job-flow { gap: .45rem }
-  .job-flow li { font-size: .92rem }
   .plan { padding-inline: 1.15rem }
   .plan h3 { font-size: 1.32rem }
 }
@@ -875,7 +886,6 @@ dialog p { margin: .8rem 0 1.35rem }
   .other-work h3 { font-size: 1.43rem }
   .other-work p { text-wrap: pretty; max-width: 26em }
   .other-work .button { min-height: 3rem; font-size: .97rem }
-  .gallery-intro a { white-space: nowrap }
   .idea-art { font-size: .69rem }
 }
 @media (max-width: 65rem) {
@@ -930,8 +940,7 @@ dialog p { margin: .8rem 0 1.35rem }
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
   .button:hover:not(:disabled), .service-choices a:is(:hover, :focus-visible),
-  .result-link:hover .icon:last-child, .work:is(:hover, :focus-visible) h3 .icon { transform: none }
-  .work:hover .paper, .work:hover .paper:last-child { translate: none }
+  .result-link:hover .icon:last-child { transform: none }
 }
 /* Standalone service pages */
 .service-links {
@@ -1048,3 +1057,74 @@ dialog p { margin: .8rem 0 1.35rem }
 @media (max-width:22rem) {
   .hero .actions { flex-wrap: wrap }
 }
+
+/* Excel systems and the public sample in the portal */
+.excel-hero { background: radial-gradient(ellipse 45% 78% at 78% 54%, #25272b, transparent) }
+.excel-hero .wrap { grid-template-columns: .84fr 1.16fr; gap: clamp(1.7rem, 3.2vw, 3rem) }
+.excel-hero h1 { font-size: clamp(2.58rem,5.25vw,4.8rem) }
+.dispatch-example { margin: 0; container-type: inline-size }
+.dispatch-example figcaption { font-weight: 550; font-size: clamp(1.12rem, 4cqi, 1.63rem); line-height: 1.26; letter-spacing: -.036em }
+.dispatch-example figcaption span { display: block; margin-bottom: .74rem; font-size: .77rem; letter-spacing: .13em; text-transform: uppercase; color: var(--yellow); font-weight: 740 }
+.dispatch-example figcaption b { display: block; font-weight: 730 }
+.dispatch-flow { display: grid; grid-template-columns: .87fr 3.4em 1fr; align-items: center; margin-top: 1.4rem; font-size: clamp(.86rem, 2.58cqi,1.09rem) }
+.sources { display: grid; gap: .65em }
+.sources li { display: flex; gap: .8em; align-items: center; background: #1c1e23; border-radius: .9em; padding: .88em; border: 1px solid #3d3f46 }
+.sources .icon { background: #203e36; color: #8ce3c6; padding: .49em; width: 2.35em; height: 2.35em; border-radius: .68em }
+.sources li:nth-child(2) .icon { color: #c2b4ff; background: #332c4c }
+.sources li:last-child .icon { color: #ffce4d; background: #483a1d }
+.sources span { font-size: .86em; color: #bfc1cb; line-height: 1.32 }
+.sources strong { display: block; font-weight: 640; margin-top: .2em; color: #fafafa; font-size: 1.13em; letter-spacing: -.018em }
+.dispatch-arrow { display: grid; place-items: center; color: var(--yellow) }
+.dispatch-arrow .icon { width: 1.8em; height: 1.8em }
+.dispatch-card {
+  color: #15161b; background: white; padding: 1.26em; border-radius: 1.1em;
+  line-height: 1.38; box-shadow: 0 .9em 2.5em #0003; letter-spacing: -.015em;
+}
+.dispatch-title, .dispatch-item, .dispatch-job, .dispatch-item span { display: flex; align-items: center; gap: .5em }
+.dispatch-title { border-bottom: 1px solid #e0e1e6; padding-bottom: .97em; font-weight: 690; letter-spacing: -.025em }
+.dispatch-title .icon { background: var(--yellow); border-radius: .5em; padding: .33em; width: 1.92em; height: 1.92em }
+.dispatch-item { margin: 1.24em 0 .58em; justify-content: space-between; flex-wrap: wrap }
+.dispatch-item strong { font-size: 1.15em; letter-spacing: -.035em }
+.dispatch-item span { color: #744000; background: #ffedb1; font-size: .78em; font-weight: 720; border-radius: 1.5em; padding: .36em .7em; gap: .35em }
+.dispatch-item .icon { width: 1.1em; height: 1.1em; stroke-width: 2.4 }
+.dispatch-reason { font-size: .95em; color: #4d505b; line-height: 1.5; margin-bottom: 1.2em }
+.dispatch-job { font-size: .88em; color: #333844; padding: .86em 0; font-weight: 575; border-top: 1px solid #e0e1e6 }
+.dispatch-job:last-child { padding-bottom: 0 }
+.dispatch-job strong { color: #12604c; margin-left: auto }
+.dispatch-job:last-child strong { color: #885100 }
+.excel-examples { padding-bottom: clamp(3rem,5vw,4.75rem); border-bottom: 1px solid #dadbdd }
+.excel-examples .work-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.excel-examples .gallery-intro p { max-width: 25em }
+.excel-examples .work h3 { margin-top: 1.35rem; font-size: clamp(1.3rem,1.7vw,1.6rem) }
+.excel-examples .price-foot { padding-top: 2.3rem; border-top: 1px solid #d6d7db }
+@container (max-width: 37rem) {
+  .dispatch-flow { grid-template-columns: minmax(0,1fr); font-size: clamp(.92rem, 4.45cqi, 1rem) }
+  .sources { gap: .48em }
+  .sources li { padding: .65em .86em }
+  .sources strong { margin-top: .05em }
+  .dispatch-arrow { height: 2.55em }
+  .dispatch-arrow .icon { transform: rotate(90deg); width: 1.52em; height: 1.52em }
+}
+@media (max-width:60rem) {
+  .excel-hero .wrap { grid-template-columns: 1fr 1fr }
+  .excel-examples .work-grid { grid-template-columns: minmax(0,1fr) }
+  .excel-examples .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-items: center }
+  .excel-examples .scene { grid-row: span 2; font-size: 1.93cqi }
+  .excel-examples .work h3 { margin: 0; align-self: end }
+  .excel-examples .work p { align-self: start }
+}
+@media (max-width:50rem) {
+  .excel-hero .wrap { grid-template-columns: minmax(0,1fr) }
+  .excel-hero h1 { font-size: clamp(2.5rem,11.35vw,3.7rem) }
+  .dispatch-example { padding-top: 1.7rem; border-top: 1px solid #35363c }
+  .dispatch-example figcaption { font-size: 1.36rem }
+}
+@media (max-width:46rem) {
+  .excel-examples { padding-bottom: 3.5rem }
+  .excel-examples .work { display: block }
+  .excel-examples .work h3 { margin-top: 1rem }
+  .excel-examples .scene { font-size: 4.05cqi }
+  .portal .dispatch-card { padding: 1.1em; font-size: .96rem }
+}
+
+@media (max-width:46rem) { .case-photo { order: 2; min-height: auto; height: auto; aspect-ratio: 1.55 } .job-flow { gap: .45rem } .job-flow li { font-size: .92rem; gap: .33rem } }

@@ -128,17 +128,9 @@ function setupTimeEstimate() {
     const defaults = task.selectedOptions[0].dataset;
     document.getElementById('own-task').hidden = task.value !== 'other';
     document.getElementById('example-unit').textContent = defaults.unit;
-    document.getElementById('report-file').hidden = task.value !== 'reports';
     const values = drafts.get(task.value) || [defaults.now, defaults.after, defaults.count];
     fields.forEach((field, index) => { field.value = values[index]; });
     calculate();
-  }
-  for (const link of document.querySelectorAll('a[href="#time"][data-task]')) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      task.value = link.dataset.task;
-      choose();
-    });
   }
   task.addEventListener('change', choose);
   fields.forEach(field => field.addEventListener('input', calculate));
