@@ -513,13 +513,36 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 }
 .founder-strip p { margin-top: .65rem; max-width: 43em; font-size: 1.04rem }
 .founder-strip .button { flex: none; margin-left: auto }
-.case-photo { width: 100%; object-fit: cover; height: 100%; border-radius: 1.6rem; min-height: 20rem; max-height: 34rem }
 .split p:not(.fine, .private-note, #formError), .portal p { margin-block: 1.5rem 1.85rem; font-size: clamp(1.06rem, 1.38vw, 1.2rem); letter-spacing: -.012em; line-height: 1.6 }
 .case .split p:not(.fine) { margin: 1.3rem 0 1.55rem }
-.job-flow, .job-flow li { display: flex; align-items: center; gap: clamp(.48rem, .9vw, .94rem) }
-.job-flow li { font-size: clamp(1.04rem,1.28vw,1.22rem); font-weight: 650; gap: .5rem; letter-spacing: -.02em }
-.job-flow .icon { color: var(--yellow); width: 1.3em; height: 1.3em }
-.job-flow li + li .icon:first-child { width: 1.17em; color: #93969f; margin-right: .32rem }
+.case .split { grid-template-columns: 1fr 1.06fr }
+.logistics-flow {
+  container-type: inline-size; border-radius: 1.6rem; border: 1px solid #3b3d43; margin: 0;
+  padding: clamp(1.2rem, 2.4vw, 2.35rem); background-color: #181a1f;
+  background-image: radial-gradient(#ffffff18 .8px,transparent 1px),radial-gradient(100% 60% at 50% 92%, #ffca2826, transparent);
+  background-size: 1rem 1rem, auto;
+}
+.logistics-flow figcaption { color: #c4c5cd; text-align: center; font-weight: 630; font-size: .92rem; letter-spacing: -.015em; margin-bottom: 1rem }
+.before-flow, .after-flow { border-radius: 1em; padding: 1.04em 1.3em; font-size: clamp(.875rem, 4.3cqi, 1.22rem) }
+.before-flow { background: #212329; border: 1px solid #454750 }
+.after-flow { background: #fff; color: var(--black); box-shadow: 0 .8em 2em -.5em #06050060 }
+.logistics-flow strong { font-size: 1.12em; font-weight: 710; letter-spacing: -.028em; line-height: 1.25; display: block; margin-top: .15em }
+.logistics-flow div > span { color: #b7bac5; font-size: .72em; font-weight: 750; letter-spacing: .12em; text-transform: uppercase }
+.logistics-flow .after-flow > span { color: #795600 }
+.old-tools, .after-flow ol { display: flex; align-items: center; justify-content: space-between; gap: .4em; margin-top: .9em }
+.old-tools .icon { background: #30323c; border-radius: .63em; width: 2.54em; height: 2.54em; padding: .53em; color: #d0d4e3; border: 1px solid #494b55 }
+.old-tools .icon:last-child { color: #90dcc2 }
+.flow-divider { color: var(--yellow); display: grid; place-items: center; height: 2.9em }
+.flow-divider .icon { width: 1.65em; height: 1.65em }
+.after-flow li { display: grid; justify-items: center; flex: 1; gap: .4em; font-size: .85em; position: relative; font-weight: 680 }
+.after-flow li:not(:first-child)::before { content: ""; position: absolute; right: calc(50% + 1.48em); width: calc(100% - 2.46em); height: .15em; top: 1.23em; background: #e2ac00 }
+.after-flow .icon { padding: .53em; width: 2.62em; height: 2.62em; background: var(--yellow); border-radius: .76em }
+@media (max-width:46rem) {
+  .case .split { grid-template-columns: minmax(0,1fr) }
+  .case .split p:last-child { margin-bottom: 0 }
+  .logistics-flow { border-radius: 1.25rem }
+}
+
 
 /* The build process */
 .build-steps { border-top: 1px solid var(--line); background: #131419; padding-block: clamp(3rem,5.6vw,5.4rem) }
@@ -557,12 +580,12 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
 .plans { display: grid; align-items: stretch; gap: 1.5rem; grid-template-columns: 1fr 1fr }
 .plan {
   background: white; border: 1px solid #dedfe1; display: flex; flex-direction: column;
-  border-radius: 1.5rem; padding: clamp(1.6rem,3.1vw,2.9rem); box-shadow: 0 6px 20px #16171a04;
+  border-radius: 1.5rem; padding: clamp(1.5rem,2.5vw,2.3rem); box-shadow: 0 6px 20px #16171a04;
 }
 .plan h3 { font-size: clamp(1.58rem,2.05vw,1.92rem); display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
 .pilot { background: var(--yellow); border-color: var(--yellow); --muted: #332500; --line: #33250042 }
-.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin-top: 1.1rem; font-size: 1.12rem; font-weight: 580 }
-.price strong { font-size: clamp(2.65rem,4.4vw,4.1rem); letter-spacing: -.055em; font-weight: 735; line-height: 1.12 }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin-top: .75rem; font-size: 1.12rem; font-weight: 580 }
+.price strong { font-size: clamp(2.3rem,3.75vw,3.45rem); letter-spacing: -.055em; font-weight: 735; line-height: 1.12 }
 .plans:has(details[open]) { align-items: start }
 .plan details { margin-top: auto; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem }
 .plan summary {
@@ -583,7 +606,7 @@ h1 { font-size: clamp(3.4rem, 6.05vw, 5.28rem); font-weight: 740; line-height: 1
   .price-foot .button { width: 100% }
 }
 .plan p { margin-top: 1rem; font-size: 1.065rem; letter-spacing: -.008em }
-.plan ul, .plan table { margin-block: 1.38rem 1.65rem }
+.plan ul, .plan table { margin-block: 1.15rem 1.35rem }
 .plan ul { padding-top: 1.3rem; border-top: 1px solid var(--line) }
 .plan li { display: flex; gap: .65rem; align-items: start; line-height: 1.45; font-weight: 530 }
 .plan li + li { margin-top: .78rem }
@@ -1126,5 +1149,3 @@ dialog p { margin: .8rem 0 1.35rem }
   .excel-examples .scene { font-size: 4.05cqi }
   .portal .dispatch-card { padding: 1.1em; font-size: .96rem }
 }
-
-@media (max-width:46rem) { .case-photo { order: 2; min-height: auto; height: auto; aspect-ratio: 1.55 } .job-flow { gap: .45rem } .job-flow li { font-size: .92rem; gap: .33rem } }
